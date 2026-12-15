@@ -5,3 +5,4 @@ module
 
 public import Erdos64.Planar.Top.FinalTop
 public import Erdos64.Planar.Top.FinalCore
+public import Erdos64.Planar.Top.FinalHKVertex
