@@ -1,0 +1,10 @@
+{
+  "challenge_module": "ChallengePlanar",
+  "solution_module": "SolutionPlanar",
+  "theorem_names": [
+    "Erdos64.Planar.cubic_planar_connected",
+    "Erdos64.Planar.cubic_planar"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

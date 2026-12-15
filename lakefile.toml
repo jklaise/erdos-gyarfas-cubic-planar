@@ -1,0 +1,28 @@
+name = "erdos64"
+version = "0.1.0"
+defaultTargets = ["Erdos64", "SolutionPlanar"]
+
+# Lean options. Most modules of this proof were compiled with `lean -o` and Lean's default options;
+# the early infrastructure modules were compiled by Lake with `maxSynthPendingDepth = 3`.
+[leanOptions]
+pp.unicode.fun = true
+maxSynthPendingDepth = 3
+
+# Mathlib release that uses the toolchain in `lean-toolchain` (tag v4.36.0 = commit fc4f59e5).
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+# The proof. The root module `Erdos64` imports the final theorems (`Erdos64/Planar/Top/FinalTop.lean`,
+# `Erdos64/Planar/Top/FinalCore.lean`).
+[[lean_lib]]
+name = "Erdos64"
+
+# The statements for `lake comparator` (configuration file `comparator.json`). `ChallengePlanar` is
+# not a default target: its proofs are `sorry` by design.
+[[lean_lib]]
+name = "ChallengePlanar"
+
+[[lean_lib]]
+name = "SolutionPlanar"
