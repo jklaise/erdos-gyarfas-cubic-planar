@@ -95,7 +95,8 @@ formal proof, in Lean~4 with Mathlib, that every finite nonempty cubic planar gr
 length $2^k$ for some $k\ge 2$. The proof formalizes the discharging method of Heckman and Krakovski
 for an abstract interface that also covers graphs that are not $3$-connected. At faces of length~$17$
 the printed argument does not close, in our reading; we close this case with computer-generated
-certificates that the Lean kernel checks. Graphs that are not $3$-edge-connected are reduced to the
+certificates that the Lean kernel checks. Some other steps of the printed argument are incomplete as
+printed, and the formal proof takes other routes there. Graphs that are not $3$-edge-connected are reduced to the
 $3$-edge-connected case by a decomposition and a construction that we call the necklace. The
 development also proves the theorem of Heckman and Krakovski in their form. The proof depends only
 on the three standard axioms of Lean. A clean rebuild from the sources is in progress, and an
@@ -171,7 +172,9 @@ The contributions are the following.
 \item At faces of length~$17$, the printed argument of~\cite[Section~5.8]{HK13} does not close, in
   our reading. We close this case with certificates that programs generate and the Lean kernel checks
   (Section~\ref{sec:face17}). So the formal proof confirms Theorem~\ref{thm:hk}, with the same bound
-  $k\le 7$.
+  $k\le 7$. Some other steps of the printed argument, among them steps at face lengths $9$, $10$,
+  $11$, $18$ and~$19$, are incomplete as printed; the formal proof takes other routes there, and our
+  notes in the repository list all these places (\file{notes/HK\_GAPS.md}).
 \item The extension from $3$-connected to all cubic planar graphs, by a decomposition and the
   necklace construction (Section~\ref{sec:caseB}).
 \end{itemize}
@@ -534,7 +537,7 @@ takes a different route from the printed one; for example, for faces of length a
 pair of cluster types is handled with a modified family of clusters (\file{Planar/Top/CnsLarge.lean}).
 We do not discuss these places here. Our notes on the places where the printed argument is
 incomplete, with the route that the formal proof takes at each of them, are published with the
-repository (\TODO{path of the notes}).
+repository (\file{notes/HK\_GAPS.md}).
 % TODO(check): "the same charges and rules": the Lean witness amounts are dirR = dir + r10 (an auxiliary
 % rule R10 for faces of length 10, Top/R10Assembly.lean), and Top/R10FTen.lean proves r10 = 0
 % (r10_eq_zero, dirR_eq_dir), so the amounts are those of the tables of Rules 1-11; Rules 8 and 11 are
@@ -587,7 +590,8 @@ checked by \lean{decide +kernel}, which evaluates the checking function in the k
 trusted base is the Lean kernel, the statement (\file{ChallengePlanar.lean} with
 \file{Planar/Defs.lean}) and the Mathlib definitions that it uses. The programs that generated the
 data are not part of the trusted base: the kernel checks their output. They are published with the
-repository, so that the data can be generated again (\TODO{path of the programs}).
+repository, so that the data can be generated again (\file{generators/}, with a README that maps each folder
+of generated Lean files to its program).
 % Source: README.md; PLANAR_LEAN_PLAN_2026-11-29.md section 7, entry 2026-12-15 10:5x (bypass search
 % over 20,091 closure sources; axiom probes).
 % Author decision 2026-12-16: publish the generating programs (now in the project tree, not yet in
