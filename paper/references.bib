@@ -1,0 +1,100 @@
+% References for paper/main.tex.
+
+% Note: BibTeX ignores text outside entries, so the TODO notes are written between the entries.
+
+% TODO(check): exact title spelling of [HK13] on the journal page ("Erdös-Gyárfás" with o-umlaut was
+% returned by the journal page fetch of 2026-12-15); details otherwise taken from the journal page
+% https://www.combinatorics.org/ojs/index.php/eljc/article/view/v20i2p7 (published 2013-04-09).
+
+@article{HK13,
+  author  = {Heckman, Christopher Carl and Krakovski, Roi},
+  title   = {Erd{\"o}s--{G}y{\'a}rf{\'a}s conjecture for cubic planar graphs},
+  journal = {Electron. J. Combin.},
+  volume  = {20},
+  number  = {2},
+  year    = {2013},
+  pages   = {Paper 7},
+  doi     = {10.37236/3252},
+}
+
+% TODO(check): that this note is the right primary source for the statement of the conjecture
+% (a web search on 2026-12-15 found it quoted as Erdos's account of the problem); details from
+% zbMATH/dblp search results: Discrete Math. 165/166 (1997) 227-231.
+
+@article{Erd97,
+  author  = {Erd{\H{o}}s, Paul},
+  title   = {Some old and new problems in various branches of combinatorics},
+  journal = {Discrete Math.},
+  volume  = {165/166},
+  year    = {1997},
+  pages   = {227--231},
+  doi     = {10.1016/S0012-365X(96)00173-2},
+}
+
+% TODO(check): the page returned HTTP 403 to an automated fetch on 2026-12-15; check the URL, the
+% page title and the access date by hand.
+
+@misc{EP64,
+  key          = {Erdos Problem 64},
+  title        = {Erd{\H{o}}s {P}roblem \#64},
+  howpublished = {\url{https://www.erdosproblems.com/64}},
+  note         = {Accessed TODO},
+}
+
+@inproceedings{dMU21,
+  author    = {de Moura, Leonardo and Ullrich, Sebastian},
+  title     = {The {L}ean 4 Theorem Prover and Programming Language},
+  booktitle = {Automated Deduction -- {CADE} 28},
+  series    = {Lecture Notes in Comput. Sci.},
+  volume    = {12699},
+  publisher = {Springer},
+  year      = {2021},
+  pages     = {625--635},
+  doi       = {10.1007/978-3-030-79876-5_37},
+}
+
+@inproceedings{mathlib20,
+  author    = {{The mathlib Community}},
+  title     = {The {L}ean Mathematical Library},
+  booktitle = {Proceedings of the 9th {ACM} {SIGPLAN} International Conference on Certified
+               Programs and Proofs ({CPP} 2020)},
+  publisher = {ACM},
+  year      = {2020},
+  pages     = {367--381},
+  doi       = {10.1145/3372885.3373824},
+}
+
+% Cited in Erdos64/Planar/Defs.lean (Sections 3.2 and 3.3) for the rotation principle.
+
+@book{MT01,
+  author    = {Mohar, Bojan and Thomassen, Carsten},
+  title     = {Graphs on Surfaces},
+  publisher = {Johns Hopkins University Press},
+  address   = {Baltimore},
+  year      = {2001},
+}
+
+% Details checked on the arXiv abstract page on 2026-12-15 (v1 of 23 September 2026).
+
+@misc{DD26,
+  author       = {Ducoffe, Guillaume and Dumitru, Bogdan},
+  title        = {Towards a more structured search for {E}rd{\H{o}}s--{G}y{\'a}rf{\'a}s
+                  counter-examples},
+  howpublished = {arXiv:2609.28594},
+  year         = {2026},
+}
+
+% TODO(check): title, author and record URL are taken from the README of the GitHub repository
+% (fetched 2026-12-16); the aiXiv record page was not reachable then. Check the title, the version and
+% the date on the record before publication. The repository README also gives a Zenodo DOI for the
+% code: 10.5281/zenodo.24642729 (all versions).
+
+@misc{Reh26,
+  author       = {Rehwaldt, Seth},
+  title        = {Every Cubic Planar Graph Contains {$C_4$}, {$C_8$}, {$C_{16}$}, or {$C_{32}$}: Arbitrary
+                  Connectivity, Planar Claw-Free {$C_{64}$}, and General Planar {$C_{16}$} Theorems},
+  howpublished = {aiXiv preprint aixiv.261126.000002,
+                  \url{https://aixiv.science/abs/aixiv.261126.000002}},
+  year         = {2026},
+  note         = {Lean development: \url{https://github.com/lollipoll/erdos-gyarfas}},
+}
