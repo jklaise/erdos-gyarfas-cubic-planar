@@ -652,16 +652,14 @@ peak memory, Y GB of build products, result}.
 
 % ======================================================================================
 \section{Use of AI}\label{sec:ai}
-
-\TODO{This section is written by the author.}
-% Author decision 2026-12-16: the author writes this section. Facts from the draft, for reference only
-% (not shown in the PDF):
-% - Most of the code and all of the generated data were produced by AI agents (Anthropic's Claude).
-% - The formal proof was developed between 29 November and 15 December 2026 (PLANAR_LEAN_PLAN_2026-11-29.md,
-%   goal of 2026-11-29 and log entry of 2026-12-15 10:38).
-% - The correctness does not rest on trust in the agents: it rests on the check by the Lean kernel and on the
-%   statement in ChallengePlanar.lean and Planar/Defs.lean.
-% - The first draft of this paper was written by an AI agent, from the Lean sources and the notes of the project.
+The author used Anthropic's Claude (mainly Claude Opus 5.5, through Claude Code with several
+cooperating agents) for most of the work: the analysis of the printed proof of Heckman and
+Krakovski, the design of the proof and of the certificates, the Lean code, the generation of the
+data, and the first draft of this paper. The author chose the problem, directed the agents, and
+decided the approach and the checks. The correctness of the theorems does not rest on trust in the
+AI: the Lean kernel checks every proof, and the statements are in \file{ChallengePlanar.lean} and
+\file{Planar/Defs.lean}, which a reader can compare with the usual definitions. The author takes full
+responsibility for the mathematical claims, proofs, code, paper content and references.
 
 % ======================================================================================
 \section{Conclusion and open questions}\label{sec:conclusion}
