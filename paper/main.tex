@@ -77,7 +77,6 @@
 Erd\H{o}s--Gy\'arf\'as conjecture for cubic planar graphs}
 
 \author{Janis Klaise}
-% TODO(author): affiliation/email
 
 \date{Draft of \today}
 
@@ -99,8 +98,7 @@ certificates that the Lean kernel checks. Some other steps of the printed argume
 printed, and the formal proof takes other routes there. Graphs that are not $3$-edge-connected are reduced to the
 $3$-edge-connected case by a decomposition and a construction that we call the necklace. The
 development also proves the theorem of Heckman and Krakovski in their form. The proof depends only
-on the three standard axioms of Lean. A clean rebuild from the sources is in progress, and an
-independent replay is planned.
+on the three standard axioms of Lean.
 \end{abstract}
 
 \maketitle
@@ -187,11 +185,9 @@ DOI}. Paths are relative to its root, and \file{Planar/} abbreviates \file{Erdos
 \begin{remark}\label{rem:u7}
 The proof gives more than Theorem~\ref{thm:main}: it derives a contradiction from the absence of
 cycles of lengths $4,8,16,32,64,128$ (Section~\ref{sec:overview}). So every finite nonempty cubic
-planar graph has a cycle of length $2^k$ with $2\le k\le 7$. This stronger form is not yet stated as a
-Lean theorem in the repository.
-% TODO(author decision 2026-12-16): add a Lean theorem for this stronger form after the clean rebuild
-% (argument of Top/Main.lean: cubic_planar_connected_of uses only the hypothesis hU7; then
-% Controls.connected_implies_planar), then state it here as a theorem.
+planar graph has a cycle of length $2^k$ with $2\le k\le 7$, the bound of Theorem~\ref{thm:hk}. The
+repository proves this form as \lean{Top.Final.cubic_planar_le_seven}, and the connected case as
+\lean{Top.Final.cubic_planar_connected_le_seven} (\file{Planar/Top/FinalU7.lean}).
 \end{remark}
 
 % ======================================================================================
@@ -211,7 +207,8 @@ rotation systems (\file{Planar/Defs.lean}, Listing~\ref{lst:defs}). A \emph{dart
 $(u,v)$ of adjacent vertices. A \emph{rotation system} is a permutation of the darts that keeps the
 tail of each dart and permutes the darts at each vertex in one cycle. The \emph{face permutation}
 sends the dart $(u,v)$ to the image of $(v,u)$ under the rotation, that is, to the dart at~$v$ that
-follows $(v,u)$ in the cyclic order at~$v$; the \emph{faces} are its orbits. A connected graph is
+follows $(v,u)$ in the cyclic order at~$v$; the \emph{faces} are its orbits. The darts of a face, in
+the order of the face permutation, form a closed walk, the \emph{facial walk} of the face. A connected graph is
 \emph{connected planar} if it has no edge or if it has a rotation system with
 $|V|+|F|=|E|+2$, where $F$ is the set of faces. A graph is \emph{planar} if each of its connected
 components, as an induced subgraph, is connected planar. (Euler's formula is required per component,
@@ -224,8 +221,8 @@ the formal statement must be compared with the usual one. The proof itself works
 combinatorial definition only. The facts about plane maps that it needs are proved from the
 definition, through the cycle space over $\mathbb{F}_2$: Euler's inequality $|V|+|F|\le|E|+2$ for every
 rotation system, the separation of the faces by a cycle, the fact that the two sides of an edge lie
-in different faces unless the edge is a bridge, the fact that each face of a bridgeless cubic graph is
-a cycle, and Lemma~1.3 of~\cite{HK13} (\file{Planar/Map/}). As sanity checks of the definition,
+in different faces unless the edge is a bridge, the fact that every facial walk of a bridgeless cubic
+graph is a cycle, and Lemma~1.3 of~\cite{HK13} (\file{Planar/Map/}). As sanity checks of the definition,
 \file{Planar/Controls.lean} proves that the cube and $K_4$ are planar and that $K_{3,3}$, $K_5$ and
 the Petersen graph are not.
 
@@ -315,6 +312,7 @@ Theorem~\ref{thm:main}, connected & \lean{cubic_planar_connected} & \file{Soluti
 Theorem~\ref{thm:hk} & \lean{Top.Final.heckman_krakovski_vertex} & \file{Planar/Top/FinalHKVertex.lean} \\
 Theorem~\ref{thm:hk}, edge form & \lean{Top.Final.heckman_krakovski} & \file{Planar/Top/FinalCore.lean} \\
 The core (Listing~\ref{lst:core}) & \lean{Top.Final.hkCore} & \file{Planar/Top/FinalCore.lean} \\
+Remark~\ref{rem:u7} & \lean{Top.Final.cubic_planar_le_seven} & \file{Planar/Top/FinalU7.lean} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -347,26 +345,28 @@ theorem hkCore : HKCoreStatement.{u}
 \subsection{The interface}\label{sec:interface}
 In our reading, the proof of~\cite{HK13} uses $3$-connectivity in two ways: through their Lemma~1.3
 (two different faces with two common vertices $x\ne y$ share the edge $xy$), and through steps of the
-form ``then $\{a,b\}$ is a $2$-vertex-cut (or $a$ is a cut vertex), a contradiction''.
+form ``then $\{a,b\}$ is a vertex cut of size~$2$ (or $a$ is a cut vertex), a contradiction''.
 % Source: R3_NECKLACE_2026-11-25.md section 2.
-The interface \lean{HK.HKData} (\file{Planar/HK/Interface.lean}) keeps weakened forms of exactly
-these two properties. It consists of a rotation system that satisfies Euler's formula for a cubic
-connected graph whose faces are cycles, together with the following data:
+We keep weakened forms of exactly these two properties in a list of conditions, which we call the
+\emph{interface} (\lean{HK.HKData}, \file{Planar/HK/Interface.lean}). A graph satisfies the
+interface if it is cubic and connected, and if it has a rotation system that satisfies Euler's
+formula and in which every facial walk is a cycle, together with the following data and properties:
 \begin{itemize}
 \item a set of at most two \emph{exceptional} faces, each of length at least~$129$, such that
   Lemma~1.3 holds for every pair of faces that are not both exceptional;
-\item a \emph{sheet} for each vertex, such that the vertices of each non-exceptional face are in one
-  sheet, and two vertices of one sheet are joined by a walk that avoids any two other given
-  vertices;
-\item no cut vertex, and both vertices of each $2$-vertex-cut lie on two different exceptional faces;
+\item a partition of the vertex set into \emph{sheets}, such that the vertices of each
+  non-exceptional face are in one sheet, and two vertices of one sheet are not separated by any two
+  other vertices;
+\item no cut vertex, and each vertex of a vertex cut of size~$2$ lies on two different exceptional
+  faces (so the graph then has two exceptional faces, and the vertex lies on both);
 \item no cycle with length in~$\Useven$.
 \end{itemize}
 The core of the proof uses only these properties of the graph.
 
 \emph{Case A} (\file{Planar/Top/CaseA.lean}). A $3$-edge-connected cubic planar graph with no cycle
-with length in $\Useven$ satisfies the interface with no exceptional face and one sheet. The faces are
-cycles and Lemma~1.3 holds by the facts on plane maps of Section~\ref{sec:statements}, and the
-connectivity properties follow from $3$-edge-connectivity (\file{Planar/Connectivity.lean}).
+with length in $\Useven$ satisfies the interface with no exceptional face and one sheet. Its facial
+walks are cycles and Lemma~1.3 holds, by the facts on plane maps of Section~\ref{sec:statements}.
+The connectivity properties follow from $3$-edge-connectivity (\file{Planar/Connectivity.lean}).
 
 \subsection{Case B: the decomposition and the necklace}\label{sec:caseB}
 
@@ -404,7 +404,7 @@ vertices in each sheet, because $s$ and $t$ are not adjacent in $R-st$; so its l
 $3k=129$ (\file{Planar/Necklace/U7.lean}). Hence $N$ has no cycle with length in $\Useven$ if $R-st$
 has none; $k=43$ is the smallest $k$ with $3k>128$. The necklace is not $3$-connected, but it
 satisfies the interface, with the two long faces as the exceptional faces and the copies of $R-st$ as
-the sheets: the pairs of faces that violate Lemma~1.3, and the $2$-vertex-cuts, all come from the
+the sheets: the pairs of faces that violate Lemma~1.3, and the vertex cuts of size~$2$, all come from the
 connectors (\file{Planar/Necklace/Data.lean}, \lean{necklaceData};
 \file{Planar/Necklace/Statement.lean}).
 % Source for the last sentence: R3_NECKLACE_2026-11-25.md section 1 (P3, P4, P6, P7).
@@ -418,7 +418,7 @@ faces. In the formalization every transfer is written on darts, so that every ve
 charge~$0$ and the total stays~$8$ for any amounts (\file{Planar/HK/S5/Rules.lean},
 \file{Planar/HK/S5/Tables.lean}). It is therefore enough to prove that every face ends with charge at
 most~$0$ (\file{Planar/Top/Core.lean}, \lean{core_of_face_bounds}). Faces have no length in
-$\Useven$, because faces are cycles. The bounds are proved by face length.
+$\Useven$, because facial walks are cycles. The bounds are proved by face length.
 \begin{itemize}
 \item Lengths $3$, $5$, $6$, $7$: \cite[Lemma~5.2]{HK13} (\file{Planar/HK/S5/}).
 \item Lengths $9$ to $71$. The charge that a face $f$ receives comes from \emph{clusters} along~$f$
@@ -542,8 +542,7 @@ repository (\file{notes/HK\_GAPS.md}).
 % rule R10 for faces of length 10, Top/R10Assembly.lean), and Top/R10FTen.lean proves r10 = 0
 % (r10_eq_zero, dirR_eq_dir), so the amounts are those of the tables of Rules 1-11; Rules 8 and 11 are
 % read per link route (HK/S5/Tables.lean doc-string).
-% Author decision 2026-12-16: publish the notes (HK_GAPS_2026-12-01.md, with statuses brought up to
-% date: those of 2026-12-01 are out of date).
+% The notes are published as notes/HK_GAPS.md (commit 31730fb).
 
 % ======================================================================================
 \section{The formalization}\label{sec:formal}
@@ -551,7 +550,9 @@ repository (\file{notes/HK\_GAPS.md}).
 \subsection{Scale}
 The proof uses Lean~4 v4.36.0 and Mathlib v4.36.0. It has about $20{,}100$ modules and
 $3.5$~GB of Lean source, most of it generated data: certificates, local models and leaf proofs
-(Table~\ref{tab:scale}). Three generated model files have more than $10{,}000$ lines.
+(Table~\ref{tab:scale}). Three generated model files have more than $10{,}000$ lines. Checking the
+proof takes about $225$ CPU hours: a build of the repository from its sources, with $8$ parallel jobs
+on a laptop with an Apple M3 Max processor, took $27$ hours and at most about $21$~GB of memory.
 % TODO(check): recount at the published commit. Counts of 2026-12-15 (commit 91774bb): 20,096 .lean
 % files under Erdos64/ plus Erdos64.lean, ChallengePlanar.lean, SolutionPlanar.lean; 3,456,367,579
 % bytes under Erdos64/.
@@ -568,7 +569,7 @@ Directory & Modules & Size & Content \\
 \file{Planar/Necklace/} & 10 & 0.1 MB & the necklace (Case B) \\
 \file{Planar/HK/} & 12{,}018 & 2.0 GB & Sections 2--5 of \cite{HK13}, with generated case analyses \\
 \file{Planar/L9/} & 3{,}815 & 1.3 GB & local models for faces of length 17 \\
-\file{Planar/Top/} & 4{,}214 & 95 MB & face bounds, certificates for length 17, assembly \\
+\file{Planar/Top/} & 4{,}215 & 95 MB & face bounds, certificates for length 17, assembly \\
 other & 30 & small & definitions, controls, connectivity, root files \\
 \bottomrule
 \end{tabular}
@@ -578,8 +579,10 @@ other & 30 & small & definitions, controls, connectivity, root files \\
 
 \subsection{Trust}
 The theorems of Table~\ref{tab:thms} depend only on the axioms \lean{propext},
-\lean{Classical.choice} and \lean{Quot.sound}, as reported by \lean{#print axioms}; in particular
-the output contains no \lean{sorryAx}, so no proof in their import closure uses \lean{sorry}
+\lean{Classical.choice} and \lean{Quot.sound}, as reported by \lean{#print axioms}. Small test
+modules showed that \lean{#print axioms} also reports the axioms of proofs in imported modules,
+through public and non-public imports, so its output covers the whole import closure. In particular
+the output contains no \lean{sorryAx}, so no proof in the import closure uses \lean{sorry}
 (\file{ChallengePlanar.lean} uses \lean{sorry} by design, and the proof does not import it). No
 proof uses \lean{native_decide}, which would make the proof depend on the Lean compiler through the
 axiom \lean{Lean.ofReduceBool}. A text search of all Lean source files of the repository
@@ -594,8 +597,10 @@ repository, so that the data can be generated again (\file{generators/}, with a 
 of generated Lean files to its program).
 % Source: README.md; PLANAR_LEAN_PLAN_2026-11-29.md section 7, entry 2026-12-15 10:5x (bypass search
 % over 20,091 closure sources; axiom probes).
-% Author decision 2026-12-16: publish the generating programs (now in the project tree, not yet in
-% this repository).
+% The generating programs are published in generators/ (commit 31730fb).
+% Checked 2026-12-17: build of the Lean files of commit 91774bb from their sources, all axiom
+% reports standard; Planar/Top/FinalU7.lean (added later) compiled against that build. Check again
+% if the Lean files change before publication.
 
 \subsection{Certificates, not searches}
 A first attempt to replay the search programs inside the kernel was too slow and used too much
@@ -621,34 +626,6 @@ names, with proofs) and \file{comparator.json}, which names the two modules, the
 three permitted axioms. A run of the comparator is to check that the solution proves exactly the
 statements of the challenge with these axioms only.
 % TODO(check): reference and exact checks of the comparator tool ("lake comparator" in README.md).
-
-% ======================================================================================
-\section{Verification record}\label{sec:verification}
-
-\emph{Done (15 December 2026).} In the development tree from which the repository was copied, every
-module was compiled, most of them one at a time with \lean{lean -o} through a job queue that recorded
-the exit status and the output of each compilation. The five theorems of Table~\ref{tab:thms}
-compile, and \lean{#print axioms} reports only the three standard axioms. Small test modules
-showed that \lean{#print axioms} also reports the axioms of proofs in imported modules, through
-public and non-public imports; so this output covers the whole import closure. A timestamp check of
-the development tree found a few object files that are older than their sources or their imports;
-the clean rebuild settles these.
-% Source: README.md (status); PLANAR_LEAN_PLAN_2026-11-29.md section 7, entries of 2026-12-15 10:38,
-% 10:5x, 12:xx and 13:xx.
-
-\emph{In progress.} A clean build of the repository from its sources with \lean{lake build}, started
-on 15 December 2026: \TODO{clean build: date of completion, commit, wall time, X CPU-hours,
-peak memory, Y GB of build products, result}.
-
-\emph{Planned.}
-(i) An independent replay of the proof by kernel checkers, such as \lean{leanchecker} and
-\lean{nanoda}: \TODO{replay: tools, versions, time, memory, result}.
-(ii) A run of the comparator with \file{comparator.json}: \TODO{comparator: version, result}.
-(iii) Publication of the repository with an archived snapshot: \TODO{URL, DOI}.
-% TODO(check): the cost estimates in the sources disagree (README.md: 150-250 CPU hours, about
-% 100 GB in .lake; PLANAR_LEAN_PLAN 12-14: about 100 CPU-h; PLAN 12-15: 234 h of recorded wall time,
-% partly on efficiency cores; DISSEMINATION_OPTIONS_2026-12-14.md: about 280 CPU-hours and 1.4 GB of
-% source). No number is stated in the text until the clean build has finished.
 
 % ======================================================================================
 \section{Use of AI}\label{sec:ai}
