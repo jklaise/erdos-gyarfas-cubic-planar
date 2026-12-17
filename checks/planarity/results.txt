@@ -1,0 +1,27 @@
+start 12-17 18:10:49
+all_n1                       graphs        1 | planarg planar       1 | agree        1 | DISAGREE 0 | skipped 0
+all_n2                       graphs        2 | planarg planar       2 | agree        2 | DISAGREE 0 | skipped 0
+all_n3                       graphs        4 | planarg planar       4 | agree        4 | DISAGREE 0 | skipped 0
+all_n4                       graphs       11 | planarg planar      11 | agree       11 | DISAGREE 0 | skipped 0
+all_n5                       graphs       34 | planarg planar      33 | agree       34 | DISAGREE 0 | skipped 0
+all_n6                       graphs      156 | planarg planar     142 | agree      155 | DISAGREE 0 | skipped 1
+all_n7                       graphs     1044 | planarg planar     822 | agree      999 | DISAGREE 0 | skipped 45 (of them planar 0)
+all_n8                       graphs    12346 | planarg planar    6966 | agree     9603 | DISAGREE 0 | skipped 2743 (of them planar 128)
+subcubic_conn_n2             graphs        1 | planarg planar       1 | agree        1 | DISAGREE 0 | skipped 0 (of them planar 0)
+subcubic_conn_n3             graphs        2 | planarg planar       2 | agree        2 | DISAGREE 0 | skipped 0 (of them planar 0)
+subcubic_conn_n4             graphs        6 | planarg planar       6 | agree        6 | DISAGREE 0 | skipped 0 (of them planar 0)
+subcubic_conn_n5             graphs       10 | planarg planar      10 | agree       10 | DISAGREE 0 | skipped 0 (of them planar 0)
+subcubic_conn_n6             graphs       29 | planarg planar      28 | agree       29 | DISAGREE 0 | skipped 0 (of them planar 0)
+subcubic_conn_n7             graphs       64 | planarg planar      63 | agree       64 | DISAGREE 0 | skipped 0 (of them planar 0)
+subcubic_conn_n8             graphs      194 | planarg planar     188 | agree      194 | DISAGREE 0 | skipped 0 (of them planar 0)
+subcubic_conn_n9             graphs      531 | planarg planar     514 | agree      531 | DISAGREE 0 | skipped 0 (of them planar 0)
+subcubic_conn_n10            graphs     1733 | planarg planar    1650 | agree     1733 | DISAGREE 0 | skipped 0 (of them planar 0)
+subcubic_conn_n11            graphs     5524 | planarg planar    5205 | agree     5524 | DISAGREE 0 | skipped 0 (of them planar 0)
+cubic_conn_n4                graphs        1 | planarg planar       1 | agree        1 | DISAGREE 0 | skipped 0 (of them planar 0)
+cubic_conn_n6                graphs        2 | planarg planar       1 | agree        2 | DISAGREE 0 | skipped 0 (of them planar 0)
+cubic_conn_n8                graphs        5 | planarg planar       3 | agree        5 | DISAGREE 0 | skipped 0 (of them planar 0)
+cubic_conn_n10               graphs       19 | planarg planar       9 | agree       19 | DISAGREE 0 | skipped 0 (of them planar 0)
+cubic_conn_n12               graphs       85 | planarg planar      32 | agree       85 | DISAGREE 0 | skipped 0 (of them planar 0)
+cubic_conn_n14               graphs      509 | planarg planar     133 | agree      509 | DISAGREE 0 | skipped 0 (of them planar 0)
+cubic_conn_n16               graphs     4060 | planarg planar     681 | agree     4060 | DISAGREE 0 | skipped 0 (of them planar 0)
+end of the main sets 12-17 18:37:19

@@ -1,7 +1,5 @@
 # Notes on the printed proof of Heckman and Krakovski
 
-NOTE: tell Heckman and Krakovski before publication
-
 These notes list the places where the printed argument of
 
 > [HK13] C. C. Heckman and R. Krakovski, *Erdős–Gyárfás Conjecture for Cubic Planar Graphs*, Electron. J. Combin.
@@ -74,11 +72,11 @@ bounds of Table 5.4 are proved per type (A8, C21).
 
 ## Class A: the argument does not close as printed
 
-**A1. Section 5.8, the case |f| ∈ {17, 18}, branch |f| = 17.** p. 37, text line 1988 (passage 1985–1992).
+**A1. Section 5, the case |f| ∈ {17, 18}, branch |f| = 17.** p. 37, text line 1988 (passage 1985–1992).
 - As printed: the case is closed by a case tree whose leaves are integer programs. In our re-computation of these
-  programs (as we read them), 24 leaf branches at |f| = 17 exceed the bound total(f) ≤ |f| − 4 = 13 with the printed
-  constraints. 15 of them close with the corrections of B16 and B17 (if Lemma 3.4(2), (4) and (5) hold at 17); 9 stay
-  above 13 even with every printed row. Some of the Table 5.4 values and of the rows (27)–(58) that this case uses
+  programs (as we read them), 24 leaf branches (19 at |f| = 17 and 5 at |f| = 18) exceed the bound total(f) ≤ |f| − 4
+  with the printed constraints. 15 of them close with the corrections of B16 and B17 (if Lemma 3.4(2), (4) and (5) hold
+  at 17): 10 at |f| = 17 and all 5 at |f| = 18. 9 at |f| = 17 stay above 13 even with every printed row. Some of the Table 5.4 values and of the rows (27)–(58) that this case uses
   are not proved (A8, C21, C25).
 - Formal proof: *another route.* Faces of length 17 are closed with certificates. An integer program with proved
   rows leaves 120 possible lists of cluster classes (`Top/T54M17IP.lean`, `ip17_proved`; `Top/T54M17RowsAtAb.lean`,
@@ -123,13 +121,13 @@ bounds of Table 5.4 are proved per type (A8, C21).
 - As printed: the objects (3,9) and (3,10) are "defined in a natural way" and are not among the 36 types, so the
   statement is not fully specified. With the hypothesis F(c1) ⊄ F(c2) as printed, we could prove it only with the
   extra hypothesis g ∉ F(c2) (g the 9- or 10-face of the pseudocluster), which holds in every use. The proof is one
-  sentence ("can be verified using 1.3 and 2.3(0)"). The lemma is used in rows (27) and (33) of Section 5.8, at
+  sentence ("can be verified using 1.3 and 2.3(0)"). The lemma is used in rows (27) and (33) of Section 5, at
   |f| = 17; that use also needs that these pseudoclusters are disjoint from the other clusters.
 - Formal proof: *another route.* No Lean statement refers to Lemma 3.14; faces of length 17 are closed by the route
   of A1, which does not use the rows (27) and (33).
 - Check: re-read.
 
-**A5. Section 5.8, the case |f| = 18: the split into Case 2.1 / Case 2.2 (row (29)) and rows (46), (48), (51).**
+**A5. Section 5, the case |f| = 18: the split into Case 2.1 / Case 2.2 (row (29)) and rows (46), (48), (51).**
 p. 37, text line 2029.
 - As printed: at |f| = 18 the printed integer programs rely on row (29) and on rows (46), (48), (51), which have no
   complete proof (C25). Without them three leaves exceed the bound (totals 43/3, 85/6 and 211/15 against 14). The
@@ -141,7 +139,7 @@ p. 37, text line 2029.
   `Top/N2S/N2S18.lean`, `n2S_18`). Assembled in `Top/N2S/N2S18Top.lean`, `boundMidLowAt18_n1rest`.
 - Check: re-read.
 
-**A6. Section 5.8, the case |f| = 19: row (23) and its proof.** p. 37, text line 1985 (passage 1980–1988).
+**A6. Section 5, the case |f| = 19: row (23) and its proof.** p. 37, text line 1985 (passage 1980–1988).
 - As printed: the proof of row (23) (|S(3,5)^{8/3}| ≤ 1) uses 5.8(2), which has no proof (C23), and concludes that
   f ∪ c1 ∪ c2 contains a 32-cycle. That subgraph has at most 25 vertices (19 on f and at most 3 more for each
   (3,5)-cluster), so it contains no 32-cycle; an argument needs more than f, c1 and c2 (the formal proof uses the
@@ -386,17 +384,18 @@ text line 1374.
 - Formal proof: *another route* (face length 11 as in A11).
 - Check: located.
 
-**B16. Section 5.8, inequalities (15)–(18) and Corollary 4.5: β against 6β.** p. 34 (passage pp. 34–35), text line
+**B16. Section 5, inequalities (15)–(18) and Corollary 4.5: β against 6β.** p. 34 (passage pp. 34–35), text line
 1848 (passage 1846–1880).
 - As printed: the bounds (15)–(18) subtract β, the number of six-step clusters. The proof of 4.5 (extend f in steps of
   6) gives 6β. The printed form is weaker than what the proof gives, and the printed integer programs built on it do
-  not close at 17 and 18. With 6β and row (18), 15 of the 24 failing leaf branches at 17 close (A1).
+  not close at 17 and 18. With 6β and row (18), 15 of the 24 failing leaf branches close: 10 at |f| = 17 and all 5 at
+  |f| = 18 (A1).
 - Formal proof: *repairs.* The =F M-row with the six-step term uses 6 for each six-step cluster, up to two
   (`Top/T54M18Bound.lean`, `MRowFAt`: Σ MF + 6 min(σ, 2) ≤ α(n) − n − 1), and is proved at 17 and 18
   (`mrowFAt17`, `mrowFAt18`).
 - Check: re-read.
 
-**B17. Section 5.8, Case 2.2: integer programs printed with (17) where text line 1896 says (18).** p. 40, text line
+**B17. Section 5, Case 2.2: integer programs printed with (17) where text line 1896 says (18).** p. 40, text line
 2165.
 - As printed: the programs of Case 2.2 (text lines 2165, 2187, 2205, 2215) use row (17) (the =P form), but text line
   1896 says (18) (the =F form) for |f| ∈ {17, 18}. The printed (17) is weaker.
@@ -589,7 +588,7 @@ line 1192 (passage 1190–1196).
   17 and 18 use other routes (A1, A5).
 - Check: re-read.
 
-**C24. The integer programs of Section 5.8: "a computer was used for solving certain IPs"; "same arguments",
+**C24. The integer programs of Section 5: "a computer was used for solving certain IPs"; "same arguments",
 "similar arguments" (text lines 2127, 2180, 2193).** p. 36, text line 1964.
 - As printed: the programs were solved by a brute-force C program and checked with Maple's LPSolve; neither
   certificates nor the program text are published, and several rows are "by similar arguments". The data of the
@@ -599,7 +598,7 @@ line 1192 (passage 1190–1196).
   leaves) that the kernel checks (`Top/BrgLP.lean`, `Cert.sound`; for example `Top/T54M17IP.lean`, `ip17_proved`).
 - Check: located.
 
-**C25. Section 5.8: the rows (27), (30), (32), (33), (34), (36), (39), (42), (44), (46), (48), (51), (52), (54), (55),
+**C25. Section 5: the rows (27), (30), (32), (33), (34), (36), (39), (42), (44), (46), (48), (51), (52), (54), (55),
 (58) of the case tree for 17 and 18.** p. 37 (passage pp. 37–41), text line 2016 (passage 2008–2215).
 - As printed: sixteen rows are asserted with a short justification or none ("similar arguments" at text lines 2127,
   2180, 2193). In our re-computation, parts of rows (48) and (52) (the claims about (3)-clusters with chf = 4/3) and
@@ -655,7 +654,7 @@ changes. Check: re-read.
 **D11. Lemma 5.7(ii): the type "(5^3,3,9,5,9,5^3,3)".** p. 33, text line 1795. The last two blocks are swapped
 relative to Table 5.4 item 36 and the Appendix, which write (5^3,3,9,5,9,3,5^3). No value changes. Check: re-read.
 
-**D12. Section 5.8, Case 2.2.1: "and G contains no 32-cycles".** p. 40, text line 2156 (passage 2152–2156). The step
+**D12. Section 5, Case 2.2.1: "and G contains no 32-cycles".** p. 40, text line 2156 (passage 2152–2156). The step
 uses the standing hypothesis of the proof by contradiction; it could be stated where it is used. No effect. Check:
 located.
 

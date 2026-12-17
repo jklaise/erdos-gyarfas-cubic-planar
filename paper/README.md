@@ -22,13 +22,9 @@ writes during the build. The auxiliary files, including `main.bbl`, are not kept
 
 - `% TODO(check): ...` (comment): a statement to verify against the sources before publication.
 - `% TODO(author): ...` (comment): a decision for the author.
-- `\TODO{...}` (red in the PDF): a placeholder, for example the numbers of the clean build and the
-  repository URL.
+- `\TODO{...}` (red in the PDF): a placeholder, for example the repository URL.
 
 List them with `grep -n "TODO" main.tex references.bib`.
-
-The section on faces of length 17 starts with the comment
-`% NOTE: tell Heckman and Krakovski before publication`.
 
 The comments in `main.tex` and `references.bib` refer to internal project notes. Remove them before
 the source is uploaded anywhere (arXiv, for example, publishes the source with its comments).

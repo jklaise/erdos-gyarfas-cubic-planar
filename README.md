@@ -71,9 +71,16 @@ again.
 Three generated model files have more than 10,000 lines (`Erdos64/Planar/L9/P/M00000.lean`, `M00001.lean`,
 `M00026.lean`).
 
-## To do before publication
+## Author, licence and use of AI
 
-- Licence: not chosen yet.
-- Authors: not filled in yet.
-- Use of AI: a statement is to be written. Fact for it: most of the code and all of the generated data were
-  produced by AI agents (Anthropic's Claude).
+Author: Janis Klaise. Licence: Apache License 2.0 (`LICENSE`). `formalization.yaml` has the project metadata
+in the format that the Palomar registry uses.
+
+The author used Anthropic's Claude (mainly Claude Opus 5.5, through Claude Code with several cooperating
+agents) for most of the work: the analysis of the printed proof of Heckman and Krakovski, the design of the
+proof and of the certificates, the Lean code, the generation of the data, and the first draft of the paper in
+`paper/`. The author chose the problem, directed the agents, and decided the approach and the checks. The
+correctness of the theorems does not rest on trust in the AI: the Lean kernel checks every proof, and the
+statements are in `ChallengePlanar.lean` and `Erdos64/Planar/Defs.lean`, which a reader can compare with the
+usual definitions. The author takes full responsibility for the mathematical claims, proofs, code, paper
+content and references.
