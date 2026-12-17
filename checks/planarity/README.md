@@ -9,8 +9,7 @@ component is. This folder compares that definition with a standard planarity tes
   and checks Euler's formula. A component with more than `2e7` rotation systems is skipped.
 - `compare.py` compares its verdicts with those of `planarg` from nauty on the same graphs.
 - `run.sh` generates the graphs with `geng` from nauty and runs the comparison.
-- `results.txt` is the output of the run of 2026-12-17 (nauty 2.9.3, Apple clang 21), up to the connected
-  cubic graphs with 16 vertices; the run for 18 vertices was not finished when it was committed.
+- `results.txt` is the output of the run of 2026-12-17 (nauty 2.9.3, Apple clang 21).
 
 The check is evidence, not a proof: it covers small graphs only. In the run of 2026-12-17 the two tests
 gave the same verdict on every graph that was not skipped. The skipped graphs are dense graphs with 6

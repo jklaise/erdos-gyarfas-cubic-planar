@@ -1,13 +1,3 @@
-% A formal proof of the Erdos-Gyarfas conjecture for cubic planar graphs (first draft).
-% pdfLaTeX source. Build: latexmk -pdf main.tex (see README.md).
-%
-% Conventions for the draft:
-%   % TODO(check): <...>   a statement to verify against the sources before publication;
-%   % TODO(author): <...>  a decision for the author;
-%   \TODO{...}             a placeholder that is visible in the PDF (numbers and links not known yet).
-% File paths in comments are paths in the repository, or in the project notes
-% (collatz/erdos64/...) where this is said.
-
 \documentclass[11pt]{amsart}
 
 \usepackage[utf8]{inputenc}
@@ -31,17 +21,13 @@
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 
-% Long file names in typewriter type: allow some extra stretch instead of overfull lines.
 \setlength{\emergencystretch}{2em}
 
-% Visible placeholders.
 \newcommand{\TODO}[1]{\textcolor{red}{[\textbf{TODO:} #1]}}
-% File paths and Lean names (typewriter, with line breaks at / and .).
 \DeclareUrlCommand\file{\urlstyle{tt}}
 \DeclareUrlCommand\lean{\urlstyle{tt}}
 \newcommand{\Useven}{U_7}
 
-% Lean listings: pdfLaTeX-compatible, with the Unicode symbols mapped to math.
 \lstdefinelanguage{lean}{
   morekeywords={theorem,def,structure,where,noncomputable,Prop,Type,by,fun,sorry},
   sensitive=true,
@@ -80,7 +66,6 @@ Erd\H{o}s--Gy\'arf\'as conjecture for cubic planar graphs}
 
 \date{Draft of \today}
 
-% Checked 2026-12-17 (zbMATH MSC2020; zbMATH files HK13 under 05C38 and 05C10).
 \subjclass[2020]{Primary 05C38; Secondary 05C10, 68V20}
 \keywords{Erd\H{o}s--Gy\'arf\'as conjecture, cycles of length a power of two, cubic planar graphs,
 discharging, Lean, formal proof}
@@ -102,7 +87,6 @@ on the three standard axioms of Lean.
 
 \maketitle
 
-% ======================================================================================
 \section{Introduction}\label{sec:intro}
 
 The Erd\H{o}s--Gy\'arf\'as conjecture states that every finite simple graph with minimum degree at
@@ -112,10 +96,6 @@ the conjecture asks for a cycle of length $2^k$ with $k\ge 2$. Erd\H{o}s and Gy\
 that the answer is negative~\cite{EP64}, but Liu and Montgomery proved that every graph whose minimum
 degree is larger than some absolute constant has such a cycle~\cite{LM23}. For small minimum degree,
 in particular for minimum degree~$3$, the conjecture is open.
-% Checked 2026-12-17: [EP64] (read in a browser) states the belief and the result of [LM23]; Erdos's own
-% words in [Erd97], as quoted in arXiv:2410.22842 (footnote 1), agree ([Erd97] itself was not read: the
-% publisher refuses automated access). The year is left out on purpose: no primary source fixes 1994 or
-% 1995 (the Marseille conference was in 1995).
 
 For cubic planar graphs, Heckman and Krakovski proved the following theorem.
 
@@ -124,15 +104,12 @@ Every $3$-connected cubic planar graph has a cycle of length $2^k$ for some $2\l
 and Krakovski number their results 1.1, 1.2, \dots\ without the words Theorem and Lemma; we add these
 words.}
 \end{theorem}
-% Checked 2026-12-17 against HK13 p. 1: statement 1.1 (PAPER_CHECKS_WEB_2026-12-17.md item 3a).
 
 Their proof is long and partly computer-based. It uses the discharging method with fifteen rules, a
 classification into $36$ types of the clusters of small faces along a face, and integer programs for
 the faces of length $17$ to~$71$~\cite{HK13}. Computer searches give independent evidence for small
 graphs: for example, Ducoffe and Dumitru report that the conjecture holds for all graphs with at most
 $40$ vertices and for all cubic graphs with at most $48$ vertices~\cite{DD26}.
-% Sources: PLANAR_LEAN_PLAN_2026-11-29.md sections 4 and 6 (15 rules, 36 types, integer programs for
-% |f| = 17..71); REVIEW_2026-10-09.md (Ducoffe-Dumitru).
 
 This paper describes a formal proof, in Lean~4~\cite{dMU21} with Mathlib~\cite{mathlib20}, of the
 conjecture for all cubic planar graphs.
@@ -147,26 +124,14 @@ proof is specific to cubic planar graphs. Heckman and Krakovski remark that repl
 $3$-connectivity by $2$-connectivity looks more promising than weakening planarity, because their
 proof uses $3$-connectivity only in a few places~\cite[Section~6]{HK13}.
 
-A recent preprint by Rehwaldt~\cite{Reh26}, whose AI declaration says that AI models assisted with
-the proof, the Lean code and the drafting, claims a stronger statement: every finite nonempty cubic planar graph has a cycle of length
-$4$, $8$, $16$ or~$32$. It comes with a Lean development. The top theorem of that development is a
-conjunction of facts about certificates and does not state the conjecture for an arbitrary graph. By
-the author's own account (the header ``Honest Formalization Scope (Audit-Aligned)'' of
-\texttt{PlanarEG/MainTheorems.lean} in~\cite{Reh26}), the maps from a graph to the finite search
-cases, the completeness of the enumerations, the existence of the cut that reduces the problem to the
-$3$-connected case, and the steps
-that use the Jordan curve theorem are argued in the manuscript and in Python programs, not in Lean.
-Our formal proof neither confirms nor refutes the bound~$32$. To our knowledge (literature search of
-17 December 2026), the proof described
-here is the first proof of Theorem~\ref{thm:main} that a proof assistant checks from the definition of
-a planar graph to the statement.
-% Checked 2026-12-17 (PAPER_CHECKS_WEB_2026-12-17.md item 4): GitHub (newest commit 0e7a881 of 2026-11-29)
-% and Zenodo 24642730 (v1.0.1) unchanged since our review of 2026-12-11; aiXiv unreachable (HTTP 522).
-% TODO(check): re-read [Reh26] once more just before publication.
-% TODO(author): review this paragraph.
-% TODO(check): novelty claim: searches of 2026-11-25, 2026-12-07, 2026-12-16 and 2026-12-17
-% (PAPER_CHECKS_WEB_2026-12-17.md item 5: nothing new); repeat just before publication and update the date.
-% Checked 2026-12-17 against HK13 p. 41 (PAPER_CHECKS_WEB_2026-12-17.md item 3e): the Section 6 remark.
+A recent preprint by Rehwaldt~\cite{Reh26} claims a stronger statement, a cycle of length $4$, $8$,
+$16$ or~$32$ in every finite nonempty cubic planar graph, with a Lean development. By the author's
+own account, several steps, among them the reduction to the $3$-connected case and the completeness
+of the finite searches, are argued outside Lean, and the top theorem of the development does not
+state the conjecture for an arbitrary graph. Our proof neither confirms nor refutes the bound~$32$.
+To our knowledge (literature search of 17 December 2026), the proof described here is the first
+proof of Theorem~\ref{thm:main} that a proof assistant checks from the definition of a planar graph
+to the statement.
 
 The contributions are the following.
 \begin{itemize}
@@ -189,7 +154,6 @@ The contributions are the following.
 This paper is a guide to the formal proof, not a transcription of it: we explain the ideas and give
 the Lean files where the details are. The proof is in the repository \TODO{URL, commit hash, archive
 DOI}. Paths are relative to its root, and \file{Planar/} abbreviates \file{Erdos64/Planar/}.
-% TODO(author): the repository is private (2026-12-15); add the public URL when it is published.
 
 \begin{remark}\label{rem:u7}
 The proof gives more than Theorem~\ref{thm:main}: it derives a contradiction from the absence of
@@ -199,7 +163,6 @@ repository proves this form as \lean{Top.Final.cubic_planar_le_seven}, and the c
 \lean{Top.Final.cubic_planar_connected_le_seven} (\file{Planar/Top/FinalU7.lean}).
 \end{remark}
 
-% ======================================================================================
 \section{Definitions and formal statements}\label{sec:statements}
 
 \subsection{Graphs and cycles}
@@ -209,8 +172,6 @@ cubic if \lean{G.IsRegularOfDegree 3}. A cycle is a closed walk \lean{c : G.Walk
 \lean{G.IsEdgeConnected 3}.
 
 \subsection{Planarity}
-% Checked 2026-12-17 (PAPER_CHECKS_LOCAL_2026-12-17.md item 1): the only mention in Mathlib v4.36.0 is a
-% TODO item in Mathlib/Combinatorics/SimpleGraph/Coloring/Vertex.lean.
 Mathlib (v4.36.0) has no definition of planar graphs, of embeddings of graphs in surfaces, or of
 rotation systems, so we use the combinatorial description of embeddings in the sphere by rotation
 systems (\file{Planar/Defs.lean}, Listing~\ref{lst:defs}). A \emph{dart} is an ordered pair
@@ -237,8 +198,6 @@ also admitted a graph that is not planar, the theorem would only say more. The f
 Four Colour Theorem also defines planarity combinatorially, by Euler's formula for
 hypermaps~\cite{Gon08}, and Doczkal proved formally that every simple graph with no $K_5$ or
 $K_{3,3}$ minor has a plane embedding in this combinatorial sense~\cite{Doc21}.
-% Review of Defs.lean, 2026-12-17: REVIEW_PLANAR_DEFS_2026-12-17.md (no error found; both directions
-% rest on standard theorems; MT Thm 3.2.4 rotation principle, Prop 3.4.1 cellular embedding).
 
 The proof itself works with the combinatorial definition only. The facts about plane maps that it
 needs are proved from the definition, through the cycle space over $\mathbb{F}_2$: Euler's inequality
@@ -251,10 +210,8 @@ cube and $K_4$ are planar and that $K_{3,3}$, $K_5$ and the Petersen graph are n
 program that decides the definition literally, by trying every rotation system, gives the same
 verdict as the planarity test of nauty~\cite{MP14} on all graphs with at most $8$ vertices except
 $2{,}789$ dense graphs with too many rotation systems to try, on all connected graphs of maximum
-degree~$3$ with at most $11$ vertices, and on all connected cubic graphs with at most $16$ vertices
+degree~$3$ with at most $11$ vertices, and on all connected cubic graphs with at most $18$ vertices
 (\file{checks/planarity/}). This is evidence, not a proof.
-% Run of 2026-12-17 (checks/planarity/results.txt); skipped: 1 graph on 6, 45 on 7 and 2,743 on 8
-% vertices, components with more than 2e7 rotation systems.
 
 \begin{lstlisting}[float=htbp,caption={Planarity (\texttt{Planar/Defs.lean}; doc-strings omitted).},label=lst:defs]
 structure RotationSystem where
@@ -347,7 +304,6 @@ Remark~\ref{rem:u7} & \lean{Top.Final.cubic_planar_le_seven} & \file{Planar/Top/
 \end{tabular}
 \end{table}
 
-% ======================================================================================
 \section{The proof}\label{sec:proof}
 
 \subsection{Overview}\label{sec:overview}
@@ -377,7 +333,6 @@ In our reading, the proof of~\cite{HK13} uses $3$-connectivity in two ways: thro
 (in the form that we use: two different faces with two common vertices $x\ne y$ share the edge $xy$;
 the lemma also says that the two faces have no other common vertex), and through steps of the
 form ``then $\{a,b\}$ is a vertex cut of size~$2$ (or $a$ is a cut vertex), a contradiction''.
-% Source: R3_NECKLACE_2026-11-25.md section 2.
 We keep weakened forms of exactly these two properties in a list of conditions, which we call the
 \emph{interface} (\lean{HK.HKData}, \file{Planar/HK/Interface.lean}). A graph satisfies the
 interface if it is cubic and connected, and if it has a rotation system that satisfies Euler's
@@ -438,7 +393,6 @@ satisfies the interface, with the two long faces as the exceptional faces and th
 the sheets: the pairs of faces that violate Lemma~1.3, and the vertex cuts of size~$2$, all come from the
 connectors (\file{Planar/Necklace/Data.lean}, \lean{necklaceData};
 \file{Planar/Necklace/Statement.lean}).
-% Source for the last sentence: R3_NECKLACE_2026-11-25.md section 1 (P3, P4, P6, P7).
 
 \subsection{The core: discharging}\label{sec:core}
 Give each vertex the charge $1=4-\deg(v)$ and each face $f$ the charge $4-|f|$. By Euler's formula
@@ -464,7 +418,6 @@ $\Useven$, because facial walks are cycles. The bounds are proved by face length
   \]
   where $\mathrm{ch}_f(c)$ is the charge sent by~$c$ and $|P(c)|$ is the number of vertices of
   $P(c)$ (the bookkeeping of~\cite{HK13}; \file{Planar/Top/BrgBridge.lean}).
-  % Source: Top/BrgBridge.lean doc-string (BOOK, brg_of_book, kappa = 1/3), Top/R10FGlue17.lean.
   With the bounds per type, this becomes an integer program in the numbers of clusters of each
   type. In the formal proof each integer program is a list of
   rows, each row is a theorem, and the kernel checks a certificate for the program: a dual solution
@@ -493,15 +446,11 @@ In addition, sixteen of the constraints that this case uses are stated with a sh
 or none (\file{notes/HK_GAPS.md}, item C25). This is a
 statement about the printed argument only. The theorem is true: the formal proof confirms
 Theorem~\ref{thm:hk}, with the same bound $k\le 7$.
-% Checked 2026-12-17 (NOTES_CHECKS_2026-12-17.md, A1): the 11 programs and their constraints compared with
-% the PDF (pp. 34-41); counts from IP17/out/imax_corr.json: 9 leaf branches at |f| = 17 stay above 13, in
-% branch A of nine distinct leaves (PAPER_CHECKS_LOCAL_2026-12-17.md item 3).
 
 Further constraints that we could prove by local arguments did not close the case either. In our
 computations, the configurations that remain could not be excluded by arguments about one cluster
 at a time; we exclude them with the whole arrangement of the clusters around the face, and this is
 what the certificates do.
-% Source: DECISION_SIZE17_2026-12-08.md section 2; R10F_DESIGN_2026-12-03.md (computed evidence).
 
 \emph{The repair.} The formal proof of the bound at length~$17$ has four parts.
 \begin{enumerate}
@@ -514,7 +463,6 @@ what the certificates do.
   \lean{ip17_proved}). Further constraints, proved from the structure of the clusters, reduce these
   to $120$ lists of classes, the \emph{points} (\file{Planar/Top/T54M17RowsAtAb.lean},
   \file{Planar/Top/T54M17Split.lean}, \file{Planar/Top/T54M17Pts.lean}).
-  % Source: T54M17Split.lean (IP17: 624 points ptsIP17; Rows17At: rows R1, R5, R35, MX give pts120).
 \item \emph{Arrangements.} An arrangement for a point records the cyclic order of the clusters
   around~$f$, the orientation of each cluster, the lengths of the gaps between consecutive clusters,
   and a length class for each face that meets $f$ in a gap (\file{Planar/Top/R10FArrReal.lean}).
@@ -542,7 +490,6 @@ what the certificates do.
   three pairs of faces along~$f$, which local models certify (\lean{pairNA_of_modelT4} in
   \file{Planar/Top/RP27PlaceT4.lean}; \lean{R10F.Max9.closed_fam2_35} in
   \file{Planar/Top/MX9Fam35P.lean}).
-  % Checked 2026-12-17 over all 64,038 theorems l_* (PAPER_CHECKS_LOCAL_2026-12-17.md item 6).
   One soundness theorem covers all models
   (\file{Planar/L9/LcSoundT4P.lean}, \lean{lcSoundT4}), together with a theorem that a family of
   clusters that realizes an arrangement also realizes the local models built from it
@@ -553,8 +500,6 @@ what the certificates do.
   \file{Planar/Top/FinalPh17.lean} (\lean{phObl17_proved}), which gives the bound at length~$17$
   through \file{Planar/Top/R10FFinal17.lean} and \file{Planar/Top/RP27Eng17.lean}.
 \end{enumerate}
-% Checked 2026-12-17 (PAPER_CHECKS_LOCAL_2026-12-17.md items 7 and 8): RUN, FAM, MAX witnesses; 3,260
-% model files M*.lean plus 200 X* and 6 U* files in Planar/L9/P/.
 
 \emph{Relation to the printed proof elsewhere.} Away from face length $17$, the formal proof follows
 the method of~\cite{HK13}: the same charges and rules (Rule~4(b) is made total, and Rules~8 and~11
@@ -567,11 +512,7 @@ pair of cluster types is handled with a modified family of clusters (\file{Plana
 We do not discuss these places here. Our notes on the places where the printed argument is
 incomplete, with the route that the formal proof takes at each of them, are published with the
 repository (\file{notes/HK_GAPS.md}).
-% Checked 2026-12-17 (PAPER_CHECKS_LOCAL_2026-12-17.md item 9): dirR = dir + r10 with r10 = 0
-% (Top/R10FTen.lean, r10_eq_zero, dirR_eq_dir); Rule 4(b) total (amt4b); Rules 8, 11 per link route.
-% The notes are published as notes/HK_GAPS.md (commit 31730fb).
 
-% ======================================================================================
 \section{The formalization}\label{sec:formal}
 
 \subsection{Scale}
@@ -580,9 +521,6 @@ $3.5$~GB of Lean source, most of it generated data: certificates, local models a
 (Table~\ref{tab:scale}). Three generated model files have more than $10{,}000$ lines. Checking the
 proof takes about $225$ CPU hours: a build of the repository from its sources, with $8$ parallel jobs
 on a laptop with an Apple M3 Max processor, took $27$ hours and at most about $22$~GB of memory.
-% TODO(check): recount at the published commit. Counts of 2026-12-17 (commit d9b474b): 20,097 .lean
-% files under Erdos64/ plus Erdos64.lean, ChallengePlanar.lean, SolutionPlanar.lean (20,100 in all);
-% 3,456,373,143 bytes under Erdos64/ (3,456,376,646 with the root files).
 
 \begin{table}[htbp]
 \small
@@ -601,8 +539,6 @@ other & 30 & 0.4 MB & definitions, controls, connectivity, root files \\
 \bottomrule
 \end{tabular}
 \end{table}
-% Counts by find/wc on the repository (read only). "other": 5 files directly in Erdos64/Planar/,
-% Planar/CycleList/ (2), Erdos64/Core/ (14), Erdos64/Arith/ (4), 2 files in Erdos64/, 3 root files.
 
 \subsection{Trust}
 The theorems of Table~\ref{tab:thms} depend only on the axioms \lean{propext},
@@ -622,13 +558,6 @@ trusted base is the Lean kernel, the statement (\file{ChallengePlanar.lean} with
 data are not part of the trusted base: the kernel checks their output. They are published with the
 repository, so that the data can be generated again (\file{generators/}, with a README that maps each folder
 of generated Lean files to its program).
-% Source: search of 2026-12-17 at commit d9b474b over all 20,100 .lean files
-% (PAPER_CHECKS_LOCAL_2026-12-17.md, O5); axiom probes: PLANAR_LEAN_PLAN_2026-11-29.md section 7,
-% entry 2026-12-15 10:5x.
-% The generating programs are published in generators/ (commit 31730fb).
-% Checked 2026-12-17: build of the Lean files of commit 91774bb from their sources, all axiom
-% reports standard; Planar/Top/FinalU7.lean (added later) compiled against that build. Check again
-% if the Lean files change before publication.
 
 \subsection{Certificates, not searches}
 A first attempt to replay the search programs inside the kernel was too slow and used too much
@@ -637,16 +566,12 @@ checking code ran two to three orders of magnitude faster in Lean's interpreter 
 We therefore changed
 the programs so that they write certificates: trees whose leaves carry short witnesses of a
 contradiction, as in Section~\ref{sec:face17}. The kernel checks the certificates, not the search.
-% Source: DECISION_SIZE17_2026-12-08.md sections 6-8.
-% Checked 2026-12-17 (PAPER_CHECKS_LOCAL_2026-12-17.md item 11): ratios about 100x to 1,300x per node.
 
 \subsection{Development}
 From an early stage of the development, a top-level theorem compiled. It was conditional on named
 propositions for the parts that were not yet proved, never on \lean{sorry} or on new axioms, and
 these propositions were then proved one at a time. The final files compose the steps
 (\file{Planar/Top/FinalCore.lean}, \file{Planar/Top/FinalTop.lean}).
-% Source: Top/R10Assembly.lean doc-string ("Every open item is a named Prop; nothing is assumed by
-% sorry or by an axiom"); HANDOFF.md status lines of 2026-12-04 to 2026-12-11.
 
 \subsection{Comparator files}
 The repository has the files for the comparator of Lean, the command \texttt{lake comparator} of
@@ -660,10 +585,7 @@ accepts the proof; it builds and exports the project in a sandbox, and with the 
 These guarantees assume that the files that the challenge imports (here \file{Planar/Defs.lean} and
 Mathlib) and the Lake configuration with its dependencies are trusted~\cite{LakeComparator,Comparator}.
 With Lean v4.36.0 the sandbox needs \texttt{bubblewrap}, so the command runs on Linux.
-% Source: PAPER_CHECKS_WEB_2026-12-17.md item 6 (lake help comparator at v4.36.0 and v4.37.0). Not run
-% by us (2026-12-17); the Palomar registry runs it on submission.
 
-% ======================================================================================
 \section{Use of AI}\label{sec:ai}
 The author used Anthropic's Claude (mainly Claude Opus 5.5, through Claude Code with several
 cooperating agents) for most of the work: the analysis of the printed proof of Heckman and
@@ -674,7 +596,6 @@ AI: the Lean kernel checks every proof, and the statements are in \file{Challeng
 \file{Planar/Defs.lean}, which a reader can compare with the usual definitions. The author takes full
 responsibility for the mathematical claims, proofs, code, paper content and references.
 
-% ======================================================================================
 \section{Conclusion and open questions}\label{sec:conclusion}
 
 We have described a formal proof of the Erd\H{o}s--Gy\'arf\'as conjecture for cubic planar graphs,

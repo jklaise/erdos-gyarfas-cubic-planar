@@ -25,3 +25,5 @@ cubic_conn_n12               graphs       85 | planarg planar      32 | agree   
 cubic_conn_n14               graphs      509 | planarg planar     133 | agree      509 | DISAGREE 0 | skipped 0 (of them planar 0)
 cubic_conn_n16               graphs     4060 | planarg planar     681 | agree     4060 | DISAGREE 0 | skipped 0 (of them planar 0)
 end of the main sets 12-17 18:37:19
+cubic_conn_n18               graphs    41301 | planarg planar    3893 | agree    41301 | DISAGREE 0 | skipped 0 (of them planar 0)
+end 12-17 19:27:59
