@@ -181,7 +181,7 @@ The contributions are the following.
   (Section~\ref{sec:face17}). So the formal proof confirms Theorem~\ref{thm:hk}, with the same bound
   $k\le 7$. Some other steps of the printed argument, among them steps at face lengths $9$, $10$,
   $11$, $18$ and~$19$, are incomplete as printed; the formal proof takes other routes there, and our
-  notes in the repository list all these places (\file{notes/HK\_GAPS.md}).
+  notes in the repository list all these places (\file{notes/HK_GAPS.md}).
 \item The extension from $3$-connected to all cubic planar graphs, by a decomposition and the
   necklace construction (Section~\ref{sec:caseB}).
 \end{itemize}
@@ -485,18 +485,17 @@ $\Useven$, because facial walks are cycles. The bounds are proved by face length
 \cite[Section~5, pp.~37--41]{HK13}. The argument is a case analysis whose leaves are integer programs in the
 numbers of clusters of each type. A face of length $17$ ends with charge at most~$0$ if the total
 charge that it receives is at most $|f|-4=13$. When we formalized this case, we found that the
-printed constraints do not give this bound: in several leaves of the case tree, the printed
-constraints admit integer points whose total is larger than~$13$, even when every printed constraint
-is used.
+printed constraints do not give this bound: in nine of the eleven leaves of the case tree, the
+printed constraints admit integer points whose total is larger than~$13$, even when every printed
+constraint is used and two of them are strengthened as the printed proofs allow
+(\file{notes/HK_GAPS.md}, items A1, B16 and B17).
 In addition, sixteen of the constraints that this case uses are stated with a short justification
-or none (\file{notes/HK\_GAPS.md}, item C25). This is a
+or none (\file{notes/HK_GAPS.md}, item C25). This is a
 statement about the printed argument only. The theorem is true: the formal proof confirms
 Theorem~\ref{thm:hk}, with the same bound $k\le 7$.
-% TODO(check): "several leaves" (the notes say nine): HK_GAPS_2026-12-01.md item A1 (CHECKED there),
-% from the internal report
-% fullproof/lean/IP17/IP17_REPORT_2026-11-29.md (24 failing leaf-branches; 15 close under corrections;
-% 9 stay open with totals above 13 even with every printed row). Re-check against the PDF of [HK13]
-% (p. 37) before publication.
+% Checked 2026-12-17 (NOTES_CHECKS_2026-12-17.md, A1): the 11 programs and their constraints compared with
+% the PDF (pp. 34-41); counts from IP17/out/imax_corr.json: 9 leaf branches at |f| = 17 stay above 13, in
+% branch A of nine distinct leaves (PAPER_CHECKS_LOCAL_2026-12-17.md item 3).
 
 Further constraints that we could prove by local arguments did not close the case either. In our
 computations, the configurations that remain could not be excluded by arguments about one cluster
@@ -567,7 +566,7 @@ takes a different route from the printed one; for example, for faces of length a
 pair of cluster types is handled with a modified family of clusters (\file{Planar/Top/CnsLarge.lean}).
 We do not discuss these places here. Our notes on the places where the printed argument is
 incomplete, with the route that the formal proof takes at each of them, are published with the
-repository (\file{notes/HK\_GAPS.md}).
+repository (\file{notes/HK_GAPS.md}).
 % Checked 2026-12-17 (PAPER_CHECKS_LOCAL_2026-12-17.md item 9): dirR = dir + r10 with r10 = 0
 % (Top/R10FTen.lean, r10_eq_zero, dirR_eq_dir); Rule 4(b) total (amt4b); Rules 8, 11 per link route.
 % The notes are published as notes/HK_GAPS.md (commit 31730fb).

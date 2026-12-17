@@ -40,44 +40,47 @@ repository). For each place they say how the formal proof handles it.
     argument or by a computer-generated case analysis that the Lean kernel checks;
   - *another route*: the formal proof does not use the printed step (or lemma); it reaches the conclusion in another
     way;
-  - *no effect*: a misprint or citation with no effect; nothing is needed;
-  - TODO(check): not determined.
+  - *no effect*: a misprint or citation with no effect; nothing is needed.
 
   "Computer-generated" means: a program wrote the Lean data (trees of cases, certificates), and the Lean kernel checks
   it. The programs are in `generators/`; they are not part of the trusted base.
 - **Terms.** Π_f is the family of clusters of the face f (Section 3 of [HK13]). In Lean a cluster type is numbered by
   a *key* 1 to 36, a numbering of the formalization (`HK/S3/TypeData.lean`), not the numbering of the items of
-  Table 5.4; for example key 2 is (3,5), key 5 is (6,3,6), key 25 is (6^6 5^6 6), key 27 is (6^3 6, 6, 3).
+  Lemma 5.4; for example key 2 is (3,5), key 5 is (6,3,6), key 25 is (6^6 5^6 6), key 27 is (6^3 6, 6, 3).
 
 ## Summary
 
-| Class | Items | follows | repairs | another route | no effect | TODO(check) |
-|---|---|---|---|---|---|---|
-| A, does not close as printed | 14 | 0 | 4 | 10 | 0 | 0 |
-| B, false statement, proof survives | 19 | 0 | 11 | 3 | 5 | 0 |
-| C, proof omitted or sketched | 26 | 7 | 5 | 13 | 0 | 1 |
-| D, misprints, no effect | 12 | 0 | 0 | 0 | 12 | 0 |
-| total | 71 | 7 | 20 | 26 | 17 | 1 |
+| Class | Items | follows | repairs | another route | no effect |
+|---|---|---|---|---|---|
+| A, does not close as printed | 14 | 0 | 4 | 10 | 0 |
+| B, false statement, proof survives | 19 | 0 | 11 | 3 | 5 |
+| C, proof omitted or sketched | 26 | 7 | 5 | 14 | 0 |
+| D, misprints, no effect | 12 | 0 | 0 | 0 | 12 |
+| total | 71 | 7 | 20 | 27 | 17 |
 
 Item A8 was in class A in our first notes; on the later evidence given in the item it belongs to class C, and it is
 counted there. Its ID is kept. An item with two statuses (for example "another route for one pair; repairs for
-another pair") is counted under the first one. Eight further items carry a TODO(check) on a detail (A1, A7, B5, B8,
-C9, C12, C16, C18). Many items group several printed places; the counts are counts of items.
+another pair") is counted under the first one. Many items group several printed places; the counts are counts of
+items.
 
 Where the formal proof leaves the printed route, the main changes are these. Faces of length 17 are closed with
 certificates (A1). Faces of lengths 9, 10, 11, 18 and 19 are closed with integer programs whose rows are proved in
 Lean (A5, A6, A9 to A12). The statements on pairs of clusters (Lemma 3.4) are proved pair of types by pair of types
-with computer-generated case analyses, in place of Lemmas 3.5 to 3.13 (A2, A3, A7, A13, A14, C10 to C17). The
-bounds of Table 5.4 are proved per type (A8, C21).
+with computer-generated case analyses, in place of Lemmas 3.2, 3.3 and 3.5 to 3.13 (A2, A3, A7, A13, A14, C8, C10 to
+C17). The bounds of Lemma 5.4 are proved per type (A8, C21).
 
 ## Class A: the argument does not close as printed
 
 **A1. Section 5, the case |f| ∈ {17, 18}, branch |f| = 17.** p. 37, text line 1988 (passage 1985–1992).
-- As printed: the case is closed by a case tree whose leaves are integer programs. In our re-computation of these
-  programs (as we read them), 24 leaf branches (19 at |f| = 17 and 5 at |f| = 18) exceed the bound total(f) ≤ |f| − 4
-  with the printed constraints. 15 of them close with the corrections of B16 and B17 (if Lemma 3.4(2), (4) and (5) hold
-  at 17): 10 at |f| = 17 and all 5 at |f| = 18. 9 at |f| = 17 stay above 13 even with every printed row. Some of the Table 5.4 values and of the rows (27)–(58) that this case uses
-  are not proved (A8, C21, C25).
+- As printed: the case is closed by a case tree whose leaves are 11 integer programs (pp. 37–41), each for |f| = 17
+  and for |f| = 18. Our re-computation splits each program into two branches, one for each term of the minimum that
+  defines β (β = σ, the number of six-step clusters, or β = ⌊(α(|f|) − |f|)/6⌋), so it has 44 leaf branches. In this
+  re-computation (as we read the programs), 24 leaf branches (19 at |f| = 17 and 5 at |f| = 18) exceed the bound
+  total(f) ≤ |f| − 4 with the printed constraints and the statement of Case 2.2.1 that the two 3-faces of the two
+  (3,5)-clusters are the only 3-faces next to f (text lines 2156–2158, p. 40). 15 of them close with the corrections
+  of B16 and B17 (if Lemma 3.4(2), (4) and (5) hold at 17 and 18): 10 at |f| = 17 and all 5 at |f| = 18. 9 at
+  |f| = 17 stay above 13 even with every printed row. Some of the values of Lemma 5.4 and of the rows (27)–(58) that this
+  case uses are not proved (A8, C21, C25).
 - Formal proof: *another route.* Faces of length 17 are closed with certificates. An integer program with proved
   rows leaves 120 possible lists of cluster classes (`Top/T54M17IP.lean`, `ip17_proved`; `Top/T54M17RowsAtAb.lean`,
   `rows17At_proved`; `Top/T54M17Pts.lean`). For each of them, the arrangements of the clusters around the face are
@@ -85,7 +88,8 @@ bounds of Table 5.4 are proved per type (A8, C21).
   `arr17_exists`; data in `Top/R10FC17c/`, `Top/R10FC17d/`), and the remaining leaves by local models
   (`Top/FinalPh17.lean`, `phObl17_proved`; `L9/LcSoundT4P.lean`, `lcSoundT4`; models in `L9/P/`). The bound:
   `Top/RP27Eng17.lean`, `boundMidLowAt17_eng`.
-- Check: re-read. TODO(check): recount the leaf branches against the PDF before publication.
+- Check: re-read; on 2026-12-17 the 11 programs and their constraints were compared with the PDF (pp. 34–41), and the
+  counts with our result files.
 
 **A2. Lemma 3.4(4) (chain disjointness) and its use in Corollary 4.5(1) (six-step extension).** p. 13, text line
 620; proof at text line 973.
@@ -133,7 +137,7 @@ p. 37, text line 2029.
   complete proof (C25). Without them three leaves exceed the bound (totals 43/3, 85/6 and 211/15 against 14). The
   case also needs 3.4(4) and 3.4(2) at k = 18 (A2, A13).
 - Formal proof: *another route.* `Top/T54M18Bound.lean`, `boundMidLowAt18`: an integer program at 18 with proved
-  rows (Table 5.4 at 18 with improved values for some types, `table18`; at most one 9-face next to f,
+  rows (Lemma 5.4 at 18 with improved values for some types, `table18`; at most one 9-face next to f,
   `r9_holds18`; the program `ip18_bound` in `Top/T54M18IP.lean`) and the =F M-row with the six-step term
   (`mrowFAt18`), whose inputs 3.4(2) and 3.4(4) at 18 are proved (`Top/R3N1Rest18.lean`, `n1Rest_18`;
   `Top/N2S/N2S18.lean`, `n2S_18`). Assembled in `Top/N2S/N2S18Top.lean`, `boundMidLowAt18_n1rest`.
@@ -166,18 +170,23 @@ clusters).** p. 13, text line 616; proof of 3.4(5) at text line 975.
   close (for example `r3_pairsAt_19`, `r3_pairsAt_20to24`, `r3_surv_25to31`, `r3_surv_57to63` in the same file).
   At 33–56 and 65–71 the formal proof uses a weaker M-row (`Top/BR10FormB.lean`, `mrowAtW_formB`), from class route
   tables (`Top/RP27ClsAll.lean`, `p27_clsRoutesAt_all`) and an exclusion of triples (`Top/BR10TriTop.lean`,
-  `tri_all`), in place of 3.4(3) for the survivor pairs. TODO(check): 3.4(5) has no counterpart in the formal proof;
-  confirm that no use of it remains outside the survivor pair (5,5).
+  `tri_all`), in place of 3.4(3) for the survivor pairs. 3.4(5) has no counterpart in the formal proof, and none is
+  needed. [HK] uses 3.4(5) only in the proof of Lemma 4.3 (text line 1093, p. 22), for two (6,3,6) clusters, that is
+  for the pair (5,5). Where the formal proof proves 3.4(3) for (5,5) (at 10, 11, 19–31 and 57–63, and inside `N1F`
+  at 17 and 18), two (6,3,6) clusters have no common vertex off f, so no sub-cluster is needed. At 33–56 and 65–71
+  the class route table of (5,5) and the exclusion of triples take its place (`ClsRouteAt`, `Top/BR10FormB.lean`;
+  `p27_clsRoutesAt_all`; `tri_all`). At 12 to 15 no family of an M-row has two (6,3,6) members, and the faces of
+  lengths 9 and at least 72 use no M-row.
 - Check: re-read.
 
-**A8. Table 5.4: items 7, 9, 17, 35, and the values of (3,5) (now class C, see below).** p. 28, text line 1437
+**A8. Lemma 5.4: items 7, 9, 17, 35, and the values of (3,5) (now class C, see below).** p. 28, text line 1437
 (item 7; item 9 at 1451, item 17 at 1485, item 35 at 1562).
 - As printed: the maxima of chf for items 7, 9, 17 and 35 (the types (3,6,5), (6,3,6,5), (6^3 6, 5) and (3,6,5,6,3))
   are 8/3, 4, 8/3 and 13/3, and (3,5) has 8/3 with a 9-face at the end of its path and 7/3 otherwise. With the
   discharging rules alone, our first audit found configurations with values 1/3 higher (a 5-face whose only
-  neighbour of length at least 7 is f receives 2/3 by Rule 10, where the table assumes 1/3 by Rule 9). These
+  neighbour of length at least 7 is f receives 2/3 by Rule 10, where Lemma 5.4 assumes 1/3 by Rule 9). These
   configurations are excluded by Lemma 3.4(1) (items 7, 9, 17, 35) and by the maximality of Π_f (the values of (3,5)),
-  so the printed values hold. The printed proof of the table ("merely a routine checking", C21) does not mention these
+  so the printed values hold. The printed proof of Lemma 5.4 ("merely a routine checking", C21) does not mention these
   inputs. In our first notes this item was in class A; on this evidence it is a class C item.
 - Formal proof: *repairs.* The printed values of these items are proved in Lean: `Top/T54MTab.lean`, `t54m_table`,
   with the values `uW` of `Top/T54MDrive.lean`, which equal the printed values for these four types (the proof uses
@@ -192,7 +201,7 @@ clusters).** p. 13, text line 616; proof of 3.4(5) at text line 975.
   includes X = (5), is justified by 3.4(1), which gives only that the paths are disjoint. So these two steps do not
   follow from the results that they cite.
 - Formal proof: *another route.* `Top/R10FTen.lean`, `ten_le_zero`: an integer program at the threshold 0 with
-  Table 5.4 at 10 proved in Lean (`Top/T54M10Table.lean`, `chfTable10_proved`), the =P M-row at 10 (from the R3
+  Lemma 5.4 at 10 proved in Lean (`Top/T54M10Table.lean`, `chfTable10_proved`), the =P M-row at 10 (from the R3
   pairs), and the extra row "no (5)-cluster together with a (6,3,6)-cluster with a disjoint path"
   (`Top/R10FKill35.lean`, `noS5S636_10`). The formal proof first had an auxiliary rule for 10-faces; it then proved
   that this rule never sends (`r10_eq_zero`, `dirR_eq_dir` in `Top/R10FTen.lean`), so the rules are those of
@@ -201,9 +210,9 @@ clusters).** p. 13, text line 616; proof of 3.4(5) at text line 975.
 
 **A10. Lemma 5.6, the case |f| = 9, item (a).** p. 33 (passage pp. 32–33), text line 1751 (passage 1745–1760).
 - As printed: the claim frf(c) ≤ 5/9 for t(c) ∈ {(3), (6^3 6)} does not hold for the unstarred (6^3 6): its value is
-  2/3 (Table 5.4 item 15; in the text rendering the superscript 9 is lost). By Rule 8 a (6,6,6)-face sends 1 to each
+  2/3 (Lemma 5.4 item 15; in the text rendering the superscript 9 is lost). By Rule 8 a (6,6,6)-face sends 1 to each
   9-face, so such a cluster can send 2 to a 9-face.
-- Formal proof: *another route.* `Top/R10FBound9.lean`, `boundMidLowAt9`: from Table 5.4 at length 9 with its own
+- Formal proof: *another route.* `Top/R10FBound9.lean`, `boundMidLowAt9`: from Lemma 5.4 at length 9 with its own
   values (`Top/R10FT9Table.lean`, `chfTable9_proved`), the T-list at 9 (`Top/R10FTList9.lean`, `keyOf_mem9`), 26
   excluded pairs, star rows (`Top/R10FTrees9b.lean`, `treeRows9`) and a count check (`Top/R10FEnum9c.lean`). No
   M-row and no 4.5(2) are used.
@@ -293,13 +302,19 @@ text line 581 (passage 575–582).
   Figures 2 and 3.
 - Formal proof: *repairs.* The arithmetic of Section 4 uses the sets of the text (`HK/S4/Arith.lean`); the extension
   values that the formal proof uses are realized by routes checked on the type data (`HK/S4/MrowRoute.lean`,
-  `routeOK`, `exists_isCyc_route`). TODO(check): that every value used is realized by a checked route.
+  `routeOK`, `exists_isCyc_route`). This holds wherever the formal proof uses an extension value of a cluster: in
+  the M-row of the =P types by the key table (`HK/S4/MrowKeyTab.lean`, `rtabK_ok`, `rtabK_cover`;
+  `Top/MRowCompat.lean`, `tabRoute_spec`), in the =F M-row at 17 and 18 by its own table and the key table
+  (`Top/T54M18FCData.lean`, `rtabFC_ok`, `fcLookup_cover`), at 33–56 and 65–71 also by the class route tables of the
+  four survivor pairs (`ClsRouteAt`, `Top/BR10FormB.lean`), in the T-lists by routes of the value 16 − |f| (B14), and
+  in the checks of the certificates at 17 (`Top/T54M21TOb.lean`, `Top/T54M22C1.lean`). The M-rows at 12 and 13 use
+  no extension values (trees of faces and 2.2(1)), and at 14 no family has two =P members.
 - Check: re-read.
 
 **B6. Lemma 4.1, item 14: the type (3,6,6,3,6,6,3) as drawn in Figure 2.** p. 21, text line 1031.
 - As printed: the literal reading of the figure gives a vertex of degree 2 with internal faces on both sides, which
   is impossible in a cubic cluster. Another embedding passes all structural checks and gives Ω = [0,10]. The value of
-  this type in Table 5.4 (item 12) depends on the reading.
+  this type in Lemma 5.4 (item 12) depends on the reading.
 - Formal proof: *repairs.* The type data use the other embedding (`HK/S3/TypeData.lean`; the literal reading is kept
   as `hk17Literal`, which fails the well-formedness check, `hk17Literal_not_wf`). The bound for this type is proved
   in Lean (`Top/T54MKeysB.lean`, `t54m_k17`).
@@ -314,12 +329,19 @@ text line 581 (passage 575–582).
 - Check: re-read.
 
 **B8. Lemma 4.3, proof: the equality of M values.** p. 22, text line 1106.
-- As printed: "M(5,9,3,5^3) = M(9,3,5^3)" does not hold for the values that we computed (9 and 8). The proof needs
-  only the inequality (a sub-cluster has M at most that of the cluster), which holds.
+- As printed: "M(5,9,3,5^3) = M(9,3,5^3)" does not hold: Lemma 4.1 gives 7 and 8 (items 10 and 12), and our
+  computation gives 9 and 8. The proof needs only L′ ≥ L, that is M(9,3,5^3) ≥ M(5,9,3,5^3) for the values used.
+  This holds for the values of Lemma 4.1 (8 ≥ 7), not for the computed maximum 9 of (5,9,3,5^3).
 - Formal proof: *another route.* The M-row is proved from routes and the R3 pairs (`Top/MRowCompat.lean`,
-  `mrowAt_of_routeCompat`); no Lean statement refers to Lemma 4.3. TODO(check): the =F statements at 17 and 18
-  treat the type (5,9,3,5^3) (key 30) with two of its vertices masked (`N1F`, `R3PairAtM` in `Top/T54M18FC.lean`);
-  whether this relies on the relation between (5,9,3,5^3) and its sub-cluster (9,3,5^3) was not traced.
+  `mrowAt_of_routeCompat`); no Lean statement refers to Lemma 4.3. The formal proof uses no lemma that relates
+  (5,9,3,5^3) to its sub-cluster (9,3,5^3), and no relation between their M values. At 17 and 18 the =F M-row gives
+  key 30 the values [0,7] \ {2,5} of Lemma 4.1 (item 10), with routes that avoid the labels 6 and 7, the two vertices
+  of the first 5-face of the type that are not on the path and not in its (9,3,5^3) part (`Top/T54M18FCData.lean`,
+  `rtabFC_ok`; `HK/S3/TypeData.lean`, `hk30`). `N1F` and `R3PairAtM` (`Top/T54M18FC.lean`) ignore these two labels,
+  but every pair with key 30 is proved at 17 and 18 for all vertices (`Top/R3AllB.lean`, `r3_pairsNS_all`;
+  `Top/RP27N1Rest17.lean`, `n1Rest_17_of`; `Top/R3N1Rest18.lean`, `n1Rest_18`) and put in the masked form by
+  `r3PairAtM_of`. At the other face lengths the M-row uses all vertices of a key-30 cluster (`R3PairAt`), or the
+  class route table of the pair (28,30) (A7).
 - Check: located.
 
 **B9. Corollary 4.4: "if and only if".** p. 22, text line 1118.
@@ -358,7 +380,7 @@ text line 1374.
   proof does not need the answer.
 - Check: located.
 
-**B13. Table 5.4, item 1(b): a missing case.** p. 27 (passage pp. 27–28), text line 1401 (passage 1400–1412).
+**B13. Lemma 5.4, item 1(b): a missing case.** p. 27 (passage pp. 27–28), text line 1401 (passage 1400–1412).
 - As printed: the three cases (f1 adjacent to a 9-face; to exactly one 10-face; to two 10-faces) omit the case where
   both other neighbours of the 3-face have length at least 11. Its value is 4/3 (Rules 1 and 12), equal to case
   (iii). The proof of (iii) (p. 29, text lines 1578–1579) cites Rules (2,12) for the case of two 10-faces; Rule 2 is
@@ -404,12 +426,12 @@ text line 1374.
 
 **B18. Appendix (Section 7), the row (6,3,6): |P(c)|.** p. 43, text line 2276 (passage 2270–2280).
 - As printed: |P((6,3,6))| is printed as 5; the value 4 is needed (|P| is the number of chain faces plus one; the
-  equation, Table 5.4 item 8 and the proof of 5.6 use 4: frf = 5/6, chf = 10/3).
+  equation, Lemma 5.4 item 8 and the proof of 5.6 use 4: frf = 5/6, chf = 10/3).
 - Formal proof: *no effect.* The formal proof computes |P(c)| from the type data (`HK/S3/TypeData.lean`).
 - Check: re-read.
 
 **B19. Appendix, the last row (5^3,3,9,5,9,3,5^3): |P(c)|.** p. 43, text line 2344 (passage 2340–2347).
-- As printed: |P| is printed as 4; Table 5.4 item 36 (frf = 5/6, chf = 20/3) needs 8, and Lemma 5.7(ii) also uses 8
+- As printed: |P| is printed as 4; Lemma 5.4 item 36 (frf = 5/6, chf = 20/3) needs 8, and Lemma 5.7(ii) also uses 8
   (text line 1803).
 - Formal proof: *no effect* (as B18).
 - Check: re-read.
@@ -461,11 +483,13 @@ text line 1374.
 
 **C8. Lemma 3.2(3)–(5), and 3.2(2) for (6,5,6): "follows by similar arguments".** p. 9, text line 430 (passage
 430–436).
-- As printed: parts (3), (4) and (5) are not proved; (2) is proved for (6,6,5) but not for (6,5,6). Part (4) is a list
-  of 136 impossible configurations.
-- Formal proof: TODO(check). No Lean statement refers to Lemma 3.2. Local configurations of this kind are excluded,
-  where the formal proof needs it, by the computer-generated case analyses (their leaves are short contradictions,
-  for example a cycle of length 4, 8 or 16); which statement replaces each use of 3.2 was not traced.
+- As printed: parts (3), (4) and (5) are not proved; (2) is proved for (6,6,5) but not for (6,5,6). Part (4) lists four
+  sequences of five face lengths.
+- Formal proof: *another route.* No Lean statement refers to Lemma 3.2 or to Lemma 3.3. In [HK], 3.2 gives 3.3, and
+  3.2 and 3.3 are cited only in the proof of 3.4(1) (Cases 1–3, text lines 900–915, p. 18). The formal proof proves
+  3.4(1) pair of types by pair of types (A3), so it needs neither lemma. Where it builds a cluster from faces of G,
+  it proves for that type that the map of the vertices is injective (for example `HK/S3/ClusterExample.lean`,
+  `exists_cluster_three_five`).
 - Check: re-read.
 
 **C9. "The reader may verify by inspection of the types" (Chain(H) is a chain of f, text line 587); "Clearly, Π_f is
@@ -474,7 +498,10 @@ well-defined" (text line 599).** p. 12, text line 599 (passage 586–600).
   (an inspection of the 36 types), and that Π_f is well defined.
 - Formal proof: *repairs.* Π_f is defined as the set of clusters whose face set is maximal under inclusion
   (`HK/S3/Cluster.lean`, `PiF`; every cluster lies under one, `exists_mem_piF`), so it is well defined. Chain(c) is
-  defined from the type data (`Cluster.chainSet`). TODO(check): where the formal proof uses the chain property.
+  defined from the type data (`Cluster.chainSet`), but no other Lean file refers to it: the formal proof needs no
+  separate statement of the chain property. A cluster maps the vertices of its type injectively, and each face of the
+  type to a face of G with the same vertices in the same order (`Cluster`, fields `inj` and `dart_vert`), so two
+  faces of a cluster have a common vertex in G only where they have one in the type.
 - Check: re-read.
 
 **C10. Lemma 3.5(2): "follows similar arguments as the proof of (1)"; text lines 664–673 "easily seen".** p. 14, text
@@ -495,8 +522,10 @@ line 675 (passage 664–676).
 (passage 705–709).
 - As printed: the proof uses that the internal faces of each type are connected through shared edges; [HK13] does not
   state this (a check of the table of types).
-- Formal proof: *another route.* No Lean statement refers to Lemma 3.7. TODO(check): confirm that no step depends on
-  it.
+- Formal proof: *another route.* No Lean statement refers to Lemma 3.7. In [HK], 3.7 is cited only in the proofs of
+  3.8–3.11 and 3.13 (text lines 717, 734, 740, 762, 779, 794 and 874, pp. 15–18), and the proof of 3.4(3) uses the
+  same fact without the citation (text line 934, p. 19). All of these serve the proof of 3.4. The formal proof proves
+  the parts of 3.4 that it needs pair of types by pair of types (A2, A3, A7, A13), so no step depends on 3.7.
 - Check: located.
 
 **C13. Lemma 3.8: the second type, and the 6-face step ("Clearly g1 ≠ f2", "straightforward to verify").** p. 15,
@@ -521,8 +550,11 @@ text line 818.
 
 **C16. Lemma 3.12: "The following is verified by inspection."** p. 17, text line 830.
 - As printed: the statement that two =S or =6C clusters have distinct chains is left to inspection.
-- Formal proof: *another route.* No Lean statement refers to Lemma 3.12. TODO(check): confirm that no step depends on
-  it.
+- Formal proof: *another route.* No Lean statement refers to Lemma 3.12. In [HK], 3.12 is cited only in the proofs
+  of 3.13 (text line 845, p. 17) and 3.4(1) (text line 891, p. 18). The formal proof proves 3.4(1) pair of types by
+  pair of types (A3): two clusters of Π_f with a common path vertex have the same face set (`Top/BrgBridge.lean`,
+  `brg_bridge_S`), and the bookkeeping keeps one cluster for each face set and path (B12). The role of 3.13 in 3.4(4)
+  is taken by `N2S` (A2). So no step needs that distinct clusters have distinct chains.
 - Check: located.
 
 **C17. Lemma 3.13: the remainder of (i) ("the same arguments as presented in 2.10 and 2.9"), and (ii) ("follows by
@@ -536,7 +568,11 @@ similar arguments").** p. 17 (passage pp. 17–18), text line 841 (passage 839�
 
 **C18. Lemma 4.1: "The reader may verify by inspection using Figures 2 and 3".** p. 21, text line 1037.
 - As printed: the 36 sets Ω of 4.1 are given without proof; some of them need corrections (B5).
-- Formal proof: *repairs* (as B5). TODO(check): as in B5.
+- Formal proof: *repairs* (as B5). The formal proof does not prove the sets Ω as printed. It needs only that every
+  extension value that it uses (in the M-rows, the value 6 of the types (6^3 6), (6^3 6, 5) and (6^3 6)*, and the
+  values 16 − |f| of the T-lists) is the value of a route checked on the type data; this holds (B5). Some of these
+  values are not in the printed sets, for example the value 2 of (3,5,6,3) at |f| = 14 (`HK/S4/MrowTList.lean`,
+  `tlistRoutes14`).
 - Check: re-read.
 
 **C19. Rule 4(b): "f2 and g disjoint, or f3 and g disjoint" (well defined only if exactly one holds).** p. 23, text
@@ -558,13 +594,13 @@ line 1192 (passage 1190–1196).
   `HK/S5/Seven2.lean`, `HK/S5/Delta0.lean`, `HK/S5/Distinct7.lean`).
 - Check: located.
 
-**C21. Table 5.4, items (2)–(36), and the case |f| = 10 of item (1).** p. 29, text line 1570 (passage 1570–1576).
-- As printed: items (2)–(36) (35 of the 36 rows, all the values of chf and frf used in 5.6–5.8) are not proved ("as
+**C21. Lemma 5.4, items (2)–(36), and the case |f| = 10 of item (1).** p. 29, text line 1570 (passage 1570–1576).
+- As printed: items (2)–(36) (35 of the 36 items, all the values of chf and frf used in 5.6–5.8) are not proved ("as
   the proof is merely a routine checking"), and "the proof when |f| = 10 follows by the same arguments". Our first
   notes flagged a case of item 2 (type (5)): with the neighbours (≥10; 6,6,6,6), Rule 10 would make chf larger than
   1. Our later audit found that this value is not attained; the printed value 1 holds (in Lean `uW 3 = 1`).
 - Formal proof: *repairs.* Bounds per type are proved in Lean (`Top/T54MTab.lean`, `t54m_table`, with the values `uW`
-  of `Top/T54MDrive.lean`, face lengths 11 to 128; Table 5.4 at 9, 10, 17, 18 and 19 in `Top/R10FT9Table.lean`,
+  of `Top/T54MDrive.lean`, face lengths 11 to 128; Lemma 5.4 at 9, 10, 17, 18 and 19 in `Top/R10FT9Table.lean`,
   `Top/T54M10Table.lean`, `Top/T54M17Keys.lean`, `Top/T54M18Bound.lean` `table18`, `Top/T54M19Bound.lean`
   `table19`). For most types the formal proof proves the printed value, for several only with inputs that the
   printed proof does not mention: the statements on pairs (A8), the maximality of Π_f, or arguments with 16-cycles
@@ -637,7 +673,7 @@ sixth type of =S with a 9-face (also at text line 927). Check: re-read.
 Check: located.
 
 **D6. Lemma 5.6, |f| = 12, item (b): "5.4(4b)" for the (5)-cluster.** p. 31, text line 1657. The (5)-cluster is item
-2 of Table 5.4, so "5.4(4b)" should be "5.4(2)". No value changes. Check: re-read.
+2 of Lemma 5.4, so "5.4(4b)" should be "5.4(2)". No value changes. Check: re-read.
 
 **D7. Lemma 5.6, |f| = 11, item (a): the zero set T0 contains (6,3,6).** p. 31, text line 1671. The printed zero set
 T0 contains (6,3,6), the type of the cluster in this case; we read it as a misprint (as in item (c)). Check: located.
@@ -652,7 +688,7 @@ value changes. Check: re-read.
 changes. Check: re-read.
 
 **D11. Lemma 5.7(ii): the type "(5^3,3,9,5,9,5^3,3)".** p. 33, text line 1795. The last two blocks are swapped
-relative to Table 5.4 item 36 and the Appendix, which write (5^3,3,9,5,9,3,5^3). No value changes. Check: re-read.
+relative to Lemma 5.4 item 36 and the Appendix, which write (5^3,3,9,5,9,3,5^3). No value changes. Check: re-read.
 
 **D12. Section 5, Case 2.2.1: "and G contains no 32-cycles".** p. 40, text line 2156 (passage 2152–2156). The step
 uses the standing hypothesis of the proof by contradiction; it could be stated where it is used. No effect. Check:
