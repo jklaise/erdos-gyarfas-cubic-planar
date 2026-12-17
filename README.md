@@ -4,6 +4,8 @@ This repository contains a Lean 4 proof that every finite cubic planar graph has
 power of 2 (at least 4). This is the Erdős–Gyárfás conjecture (Erdős Problem 64) for the class of cubic planar
 graphs. The general conjecture is still open.
 
+Archive: https://doi.org/10.5281/zenodo.25327729. Paper: `paper/main.pdf`.
+
 ## Main theorems
 
 | Theorem | File | Statement |

@@ -23,7 +23,6 @@
 
 \setlength{\emergencystretch}{2em}
 
-\newcommand{\TODO}[1]{\textcolor{red}{[\textbf{TODO:} #1]}}
 \DeclareUrlCommand\file{\urlstyle{tt}}
 \DeclareUrlCommand\lean{\urlstyle{tt}}
 \newcommand{\Useven}{U_7}
@@ -64,7 +63,7 @@ Erd\H{o}s--Gy\'arf\'as conjecture for cubic planar graphs}
 
 \author{Janis Klaise}
 
-\date{Draft of \today}
+\date{17 December 2026}
 
 \subjclass[2020]{Primary 05C38; Secondary 05C10, 68V20}
 \keywords{Erd\H{o}s--Gy\'arf\'as conjecture, cycles of length a power of two, cubic planar graphs,
@@ -152,8 +151,12 @@ The contributions are the following.
 \end{itemize}
 
 This paper is a guide to the formal proof, not a transcription of it: we explain the ideas and give
-the Lean files where the details are. The proof is in the repository \TODO{URL, commit hash, archive
-DOI}. Paths are relative to its root, and \file{Planar/} abbreviates \file{Erdos64/Planar/}.
+the Lean files where the details are. The proof is in the public repository
+\url{https://github.com/jklaise/erdos-gyarfas-cubic-planar}, and this paper describes its commit
+\texttt{1560f08}.\footnote{Full commit hash: \texttt{1560f08846fc8ac50fe9877300b42195580e3dc6}.} An
+archive of the repository is at \url{https://doi.org/10.5281/zenodo.25327729}.
+Paths are relative to the root of the repository, and \file{Planar/} abbreviates
+\file{Erdos64/Planar/}.
 
 \begin{remark}\label{rem:u7}
 The proof gives more than Theorem~\ref{thm:main}: it derives a contradiction from the absence of
