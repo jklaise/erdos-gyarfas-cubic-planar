@@ -61,8 +61,9 @@ again.
 
 ## Outline of the proof
 
-- `Erdos64/Planar/Top/Final.lean`: the conjecture for cubic planar graphs follows from one statement, the core
-  `HKCoreStatement` (no graph satisfies the interface `HK.HKData`). A 3-edge-connected graph without short
+- `Erdos64/Planar/Top/Final.lean`: the reduction of the conjecture for cubic planar graphs to one statement, the
+  core `HKCoreStatement` (no graph satisfies the interface `HK.HKData`). The core is proved: `hkCore` in
+  `Erdos64/Planar/Top/FinalCore.lean`. A 3-edge-connected graph without short
   power-of-2 cycles satisfies the interface (Case A). Other connected graphs are handled by a decomposition and a
   necklace argument (Case B). Graphs that are not connected are handled component by component.
 - `Erdos64/Planar/HK/`: the method of Heckman and Krakovski (discharging over the faces of a minimal

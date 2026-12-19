@@ -34,7 +34,7 @@ if [ "${DELETE_C_FILES:-0}" = 1 ]; then
   cleaner=$!
 fi
 
-echo "== building (log: $LOG); this takes about 214 CPU hours"
+echo "== building (log: $LOG); our build used about 225 CPU hours"
 start=$(date +%s)
 LEAN_NUM_THREADS=$JOBS lake build --no-ansi Erdos64:elabArts SolutionPlanar:elabArts ChallengePlanar:elabArts \
   2>&1 | tee "$LOG"

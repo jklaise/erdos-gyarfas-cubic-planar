@@ -7,13 +7,13 @@ proof in it. The build log then reports the axioms of every theorem that has a `
 
 | | Recommended | Notes |
 |---|---|---|
-| Processor | many cores | the build needs about 214 hours of CPU time in all |
+| Processor | many cores | our build used about 225 hours of CPU time in all (214 hours of module build time) |
 | Memory | about 5 GB per parallel Lean process | for example 256 GB for 48 to 64 processes |
 | Disk | about 220 GB free | or about 140 GB with `DELETE_C_FILES=1` (see below) |
 | Software | `git`, `elan` (https://github.com/leanprover/elan), `python3` | `elan` installs Lean v4.36.0 from `lean-toolchain` |
 | Network | to download Mathlib's prebuilt files once | several GB |
 
-How long it takes, from the build times of our clean build:
+How long it takes, from the module build times of our clean build (214 hours in all):
 
 | Parallel Lean processes | Lower limit of the build time |
 |---|---|
