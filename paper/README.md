@@ -1,7 +1,8 @@
 # Paper
 
 `main.tex` is a short paper about the Lean proof in this repository (class `amsart`, pdfLaTeX only).
-`references.bib` has the references. `main.pdf` is a build of the paper.
+`references.bib` has the references. `main.pdf` is a build of the paper. The paper is licensed under
+CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
 
 ## Build
 

@@ -4,7 +4,8 @@ This repository contains a Lean 4 proof that every finite cubic planar graph has
 power of 2 (at least 4). This is the Erdős–Gyárfás conjecture (Erdős Problem 64) for the class of cubic planar
 graphs. The general conjecture is still open.
 
-Archive: https://doi.org/10.5281/zenodo.25327729. Paper: `paper/main.pdf`.
+Archive: https://doi.org/10.5281/zenodo.25327729. Paper: `paper/main.pdf`, also on Hexagon as
+hexagon:2612.03434 (https://hexagonmath.org/abs/2612.03434).
 
 ## Main theorems
 
@@ -39,18 +40,20 @@ The theorems depend only on the axioms `propext`, `Classical.choice` and `Quot.s
   of commit 91774bb). All 20,099 modules compiled. Each of the 21,604 `#print axioms` reports in the build
   lists only `propext`, `Classical.choice` and `Quot.sound` (or some of them), and no proof uses `sorry`. The
   file `Erdos64/Planar/Top/FinalU7.lean` was added after this build and compiled against it with `lean`.
-- Not done yet:
-  - an independent replay of the proof by kernel checkers (for example `leanchecker` and `nanoda`);
-  - a run of `lake comparator`.
+- The log of this build and the check of its axiom reports are in `checks/build/`.
+- Not done: a replay of the whole proof by Lean's `leanchecker` or by independent kernels, and a run of
+  `lake comparator`. On samples, `leanchecker` takes about as long as the build of a module, while the
+  independent kernel `con-ron` is far slower on parts of the proof (see `REPRODUCE.md`).
 
 ## Build
 
 Requirements: `elan` with the toolchain in `lean-toolchain` (`leanprover/lean4:v4.36.0`). `lake build` gets
-Mathlib v4.36.0 as pinned in `lake-manifest.json`.
+Mathlib v4.36.0 as pinned in `lake-manifest.json`. `REPRODUCE.md` explains how to build and check the whole
+proof, with the script `scripts/reproduce.sh`.
 
 The proof has about 20,000 modules and 3.5 GB of Lean source, most of it generated data (local models,
 certificates and leaf proofs). The clean build of 2026-12-17 took about 225 CPU hours (27 hours with 8 parallel
-jobs on an Apple M3 Max) and used at most about 21 GiB of memory. It leaves about 118 GB of build products in
+jobs on an Apple M3 Max) and used at most about 22 GB of memory. It leaves about 118 GB of build products in
 `.lake/build`, most of them `.olean.private` files (88 GB). Lake also writes a C file for each module, about
 81 GB in all; these files are not needed to check the proof. To save disk space, they can be deleted after
 each module is built, but Lake then treats the module as out of date, and a later `lake build` compiles it
@@ -75,7 +78,8 @@ Three generated model files have more than 10,000 lines (`Erdos64/Planar/L9/P/M0
 
 ## Author, licence and use of AI
 
-Author: Janis Klaise. Licence: Apache License 2.0 (`LICENSE`). `formalization.yaml` has the project metadata
+Author: Janis Klaise. Licence: Apache License 2.0 (`LICENSE`) for the code and data; the paper in `paper/` is
+licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). `formalization.yaml` has the project metadata
 in the format that the Palomar registry uses.
 
 The author used Anthropic's Claude (mainly Claude Opus 5.5, through Claude Code with several cooperating

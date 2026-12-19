@@ -1,0 +1,8 @@
+== Erdos64/Planar/Top/FinalU7.lean, compiled with lean -o against the clean build (2026-12-17)
+'Erdos64.Planar.Top.Final.cubic_planar_connected_le_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos64.Planar.Top.Final.cubic_planar_le_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+       12.70 real         1.80 user         2.69 sys
+          4554358784  maximum resident set size
+== Erdos64.lean (root, imports FinalU7), compiled the same way
+        4.75 real         1.59 user         2.32 sys
+          4527685632  maximum resident set size
